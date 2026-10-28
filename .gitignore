@@ -23,6 +23,7 @@ node_modules/
 __pycache__/
 *.pyc
 .wrangler/
+.playwright-mcp/
 *.log
 
 # --- Scratch work ---

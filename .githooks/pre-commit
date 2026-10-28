@@ -1,0 +1,30 @@
+#!/bin/sh
+# Rejects a commit when the generated pages are out of date with content/*.json.
+# Enable once per clone:  git config core.hooksPath .githooks
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+watched="content templates tools public"
+
+# The check runs on the working tree, so the working tree must equal what is being committed.
+if ! git diff --quiet -- $watched; then
+  echo "pre-commit: unstaged changes in content/, templates/, tools/ or public/:" >&2
+  git diff --name-only -- $watched | sed 's/^/  /' >&2
+  echo "Stage them (git add) or stash them, then commit again." >&2
+  exit 1
+fi
+untracked=$(git ls-files --others --exclude-standard -- $watched)
+if [ -n "$untracked" ]; then
+  echo "pre-commit: untracked files in content/, templates/, tools/ or public/:" >&2
+  echo "$untracked" | sed 's/^/  /' >&2
+  echo "Add them (git add) or remove them, then commit again." >&2
+  exit 1
+fi
+
+for py in python3 python py; do
+  if command -v "$py" >/dev/null 2>&1 && "$py" -c "import sys; sys.exit(sys.version_info < (3, 10))" >/dev/null 2>&1; then
+    exec "$py" tools/generate.py --check
+  fi
+done
+echo "pre-commit: Python 3.10+ not found (tried python3, python, py)." >&2
+exit 1
