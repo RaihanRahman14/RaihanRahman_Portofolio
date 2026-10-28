@@ -43,12 +43,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 for name, value in headers:
                     if name.lower() in LOCAL_ONLY_DROP:
                         continue
+                    if name.lower() == "cache-control" and getattr(self, "_is_error", False):
+                        continue    # never let the browser cache a 404 for a file added later
                     if name.lower() == "content-security-policy":
                         value = value.replace("upgrade-insecure-requests;", "").replace("; upgrade-insecure-requests", "")
                     self.send_header(name, value)
         super().end_headers()
 
     def send_error(self, code: int, message: str | None = None, explain: str | None = None) -> None:
+        self._is_error = True
         page = PUBLIC / "404.html"
         if code == 404 and page.exists():
             body = page.read_bytes()
