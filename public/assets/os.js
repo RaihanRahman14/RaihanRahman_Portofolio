@@ -49,12 +49,11 @@
     about:      app("about", "file", 640, 560, buildAbout),
     experience: app("experience", "log", 700, 560, buildExperience),
     projects:   app("projects", "folder", 820, 560, buildProjects),
-    certs:      app("certs", "shield", 760, 540, () => buildCerts(false)),
+    certs:      app("certs", "shield", 760, 540, buildCerts),
     writing:    app("writing", "pen", 640, 500, buildWriting),
     portscan:   app("portscan", "radar", 700, 600, buildScan),
     contact:    app("contact", "card", 560, 520, buildContact),
-    cv:         app("cv", "pdf", 480, 360, buildCV),
-    archive:    app("archive", "archive", 720, 480, () => buildCerts(true)),
+    cv:         app("cv", "pdf", 880, 760, buildCV),
   };
 
   function buildAbout() {
@@ -87,7 +86,8 @@
     const navBtns = [];
     const show = (p) => {
       navBtns.forEach((b) => b.setAttribute("aria-current", b.dataset.id === p.id));
-      pane.replaceChildren(
+      // replaceChildren() would print a skipped (null) section as the text "null", so drop those first.
+      pane.replaceChildren(...[
         h("p", { class: "lbl-sm" }, p.tag), h("h2", null, p.name),
         h("p", { class: "mt-10" }, p.desc), h("p", null, p.more),
         p.why ? h("p", { class: "meta" }, p.why) : null,
@@ -95,7 +95,8 @@
         h("div", { class: "row" },
           p.demo ? ext(U.projects.demo, p.demo, "btn primary") : null,
           ext(U.projects.source, p.repo, "btn")),
-        p.pipeline.length ? h("div", { class: "pipeline" }, h("div", { class: "dim" }, U.projects.pipeline), p.pipeline.map((s) => h("div", null, h("span", null, "→ "), s))) : null);
+        p.pipeline.length ? h("div", { class: "pipeline" }, h("div", { class: "dim" }, U.projects.pipeline), p.pipeline.map((s) => h("div", null, h("span", null, "→ "), s))) : null,
+      ].filter(Boolean));
       pane.scrollTop = 0;
     };
     const nav = h("nav", { "aria-label": U.projects.nav },
@@ -105,14 +106,12 @@
     return h("div", { class: "explorer" }, nav, pane);
   }
 
-  function buildCerts(past) {
-    const list = past ? C.pastCerts : C.certs;
+  function buildCerts() {
     return h("div", { class: "app pad" },
-      h("p", { class: "meta mb-14" }, past ? U.certs.pastIntro : fmt(U.certs.intro, { n: list.length })),
-      h("div", { class: "certs" }, list.map((c) => h("div", { class: "cert" + (past ? " past" : "") },
+      h("p", { class: "meta mb-14" }, fmt(U.certs.intro, { n: C.certs.length })),
+      h("div", { class: "certs" }, C.certs.map((c) => h("div", { class: "cert" },
         h("div", null, h("h3", null, c.name), h("div", { class: "meta" }, `${c.issuer} · ${c.date}`)),
-        c.verify ? ext(past ? U.certs.expired : U.certs.verified, c.verify, "stamp") : h("span", { class: "stamp idonly" }, fmt(U.certs.id, { id: c.credentialId }))))),
-      past ? null : h("p", { class: "meta mt-16" }, fmt(U.certs.more, { n: C.pastCerts.length }), h("button", { type: "button", class: "btn sm", on: { click: () => openApp("archive") } }, U.apps.archive.label)));
+        c.verify ? ext(U.certs.verified, c.verify, "stamp") : h("span", { class: "stamp idonly" }, fmt(U.certs.id, { id: c.credentialId }))))));
   }
 
   function buildWriting() {
@@ -141,13 +140,92 @@
       h("p", { class: "meta mt-20" }, U.contact.note));
   }
 
+  /* cv.pdf is shown as a page viewer instead of an embedded PDF: CSP blocks frames/objects and many
+     phones can't render PDFs inline. The generator ships the exact markup cv.pdf is printed from in
+     <template id="tpl-cv">; here it is laid out onto A4 sheets the same way print does it. */
   function buildCV() {
-    return h("div", { class: "app pad" },
-      h("h2", null, "cv.pdf"), h("p", { class: "meta" }, U.cvApp.meta),
-      h("p", { class: "mt-12" }, U.cvApp.desc),
-      h("div", { class: "row" },
-        h("a", { class: "btn primary", href: "/cv.pdf", download: "Raihan-Rahman-CV.pdf" }, U.cvApp.download),
-        h("a", { class: "btn", href: "/cv/" }, U.cvApp.web)));
+    const V = U.cvApp;
+    const src = document.importNode($("tpl-cv").content, true).firstElementChild;
+    src.querySelector(".noprint")?.remove();
+    const stack = h("div", { class: "stack" });
+    const pages = h("div", { class: "pages" }, stack);
+    const scroller = h("div", { class: "scroller", tabindex: "0", role: "document", "aria-label": V.label }, pages);
+    const count = h("span", { class: "count", "aria-live": "polite" });
+    const pct = h("span", { class: "pct" });
+    const tool = (ico, label, fn) => h("button", { type: "button", "aria-label": label, title: label, on: { click: fn } }, icon(ico));
+    const STEPS = [0.5, 0.67, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
+    let zoom = 1, fitMode = true, sheets = [];
+
+    // Leaves are kept whole; these containers may continue on the next sheet (as a shallow copy).
+    const SPLIT = new Set(["SECTION", "UL", "OL", "DL"]);
+    function leaves(node, path, list) {
+      for (const kid of node.children) {
+        if (SPLIT.has(kid.tagName)) leaves(kid, [...path, kid], list);
+        else list.push({ el: kid, path });
+      }
+      return list;
+    }
+    function paginate() {
+      const all = leaves(src, [], []);
+      const groups = [];   // a heading or skill name never ends a sheet on its own
+      for (let i = 0; i < all.length; i++) groups.push(/^(H2|DT)$/.test(all[i].el.tagName) && all[i + 1] ? [all[i], all[++i]] : [all[i]]);
+      let sheet, copies, limit, used;
+      const newSheet = () => {
+        sheet = h("div", { class: "cv sheet" }); stack.append(sheet); copies = new Map(); used = false;
+        limit = sheet.getBoundingClientRect().top + sheet.clientHeight - parseFloat(getComputedStyle(sheet).paddingBottom);
+      };
+      const container = (path) => path.reduce((parent, node) => {
+        if (!copies.has(node)) { const c = node.cloneNode(false); parent.append(c); copies.set(node, c); }
+        return copies.get(node);
+      }, sheet);
+      const put = (group) => group.map(({ el, path }) => { const c = el.cloneNode(true); container(path).append(c); return c; });
+      stack.replaceChildren(); newSheet();
+      for (const group of groups) {
+        const placed = put(group);
+        const overflow = placed.some((c) => c.getBoundingClientRect().bottom > limit + 0.5);
+        if (overflow && used) {
+          placed.forEach((c) => c.remove());
+          for (const [node, c] of [...copies].reverse()) if (!c.childElementCount) { c.remove(); copies.delete(node); }
+          newSheet(); put(group);
+        }
+        used = true;
+      }
+      sheets = [...stack.children];
+    }
+
+    function setZoom(z, fit) {
+      fitMode = !!fit;
+      const pos = scroller.scrollTop / Math.max(1, scroller.scrollHeight);
+      zoom = Math.round(Math.min(2, Math.max(0.25, z)) * 100) / 100;
+      stack.style.zoom = zoom;
+      pct.textContent = Math.round(zoom * 100) + "%";
+      scroller.scrollTop = pos * scroller.scrollHeight;
+      updateCount();
+    }
+    const fitZoom = () => (scroller.clientWidth - 2 * parseFloat(getComputedStyle(pages).paddingLeft)) / (sheets[0] ? sheets[0].offsetWidth : 794);
+    function updateCount() {
+      const mark = scroller.getBoundingClientRect().top + scroller.clientHeight * 0.4;
+      let n = 1; sheets.forEach((s, i) => { if (s.getBoundingClientRect().top <= mark) n = i + 1; });
+      count.textContent = fmt(V.page, { n, total: sheets.length });
+    }
+    scroller.addEventListener("scroll", updateCount, { passive: true });
+
+    const start = () => {
+      if (!scroller.isConnected || !scroller.clientWidth) { requestAnimationFrame(start); return; }
+      stack.style.zoom = 1; paginate();
+      setZoom(Math.min(1, fitZoom()), true);
+      new ResizeObserver(() => { if (fitMode && scroller.clientWidth) setZoom(Math.min(1, fitZoom()), true); }).observe(scroller);
+    };
+    requestAnimationFrame(start);
+
+    return h("div", { class: "pdfv" }, scroller,
+      h("a", { class: "btn primary dl", href: "/cv.pdf", download: "Raihan-Rahman-CV.pdf" }, icon("dl"), V.download),
+      h("div", { class: "tools", role: "toolbar", "aria-label": V.toolbar },
+        count, h("span", { class: "sep", "aria-hidden": "true" }),
+        tool("min", V.zoomOut, () => setZoom([...STEPS].reverse().find((s) => s < zoom - 0.001) ?? STEPS[0])),
+        pct,
+        tool("plus", V.zoomIn, () => setZoom(STEPS.find((s) => s > zoom + 0.001) ?? STEPS[STEPS.length - 1])),
+        tool("fit", V.fit, () => setZoom(fitZoom(), true))));
   }
 
   function buildScan() {
@@ -270,7 +348,7 @@
   }
 
   /* ---------- desktop icons ---------- */
-  const ORDER = ["terminal", "about", "experience", "projects", "certs", "writing", "portscan", "contact", "cv", "archive"];
+  const ORDER = ["terminal", "about", "experience", "projects", "certs", "writing", "portscan", "contact", "cv"];
   const iconsNav = $("icons");
   ORDER.forEach((id) => iconsNav.append(h("button", { type: "button", class: "icon", "data-app": id, on: { click: () => openApp(id) } },
     h("span", { class: "glyph" }, icon(APPS[id].ico)), h("span", { class: "lbl" }, APPS[id].label))));
@@ -290,6 +368,9 @@
       h("button", { type: "button", role: "menuitem", on: { click: () => { closeMenu(); openApp("about"); } } }, icon("file"), U.menu.about),
       h("hr"), h("div", { class: "sub" }, U.menu.theme),
       Object.keys(THEMES).map((t) => h("button", { type: "button", role: "menuitemradio", "aria-checked": String(t === cur), class: t === cur ? "on" : null, on: { click: () => { closeMenu(); setTheme(t); } } }, t)),
+      h("hr"), h("div", { class: "sub" }, U.menu.lang),
+      h("button", { type: "button", role: "menuitemradio", "aria-checked": "true", class: "on", lang: C.lang, on: { click: closeMenu } }, U.menu.langSelf),
+      h("button", { type: "button", role: "menuitemradio", "aria-checked": "false", lang: C.alt.lang, on: { click: () => { closeMenu(); location.assign(C.alt.path); } } }, C.alt.name),
       h("hr"),
       h("button", { type: "button", role: "menuitem", on: { click: () => { closeMenu(); restart(); } } }, U.menu.restart));
     document.body.append(menuEl);
@@ -370,7 +451,7 @@
     const lc = (cls, ...segs) => Object.assign(ln(...segs), { cls });
     const gap = () => ln();
     const pad = (str, n) => str + " ".repeat(Math.max(1, n - str.length));
-    const certLine = (c, past) => [ln(s("● ", past ? "dim" : "ok"), s(c.name, "b")),
+    const certLine = (c) => [ln(s("● ", "ok"), s(c.name, "b")),
       ln("  ", s(`${c.issuer} · ${c.date}`, "dim"), "  ", c.verify ? a(T.certVerify, c.verify) : s(fmt(T.certId, { id: c.credentialId }), "dim"))];
     const github = profile("github"), medium = profile("medium");
 
@@ -390,7 +471,7 @@
       "╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝",
     ];
     const FILES = { "about.txt": "about", "experience.log": "experience", "projects/": "projects", "certs/": "certs",
-      "archive/": "certs --all", "skills.md": "skills", "writing/": "writing", "contact.vcf": "contact", "cv.pdf": "cv" };
+      "skills.md": "skills", "writing/": "writing", "contact.vcf": "contact", "cv.pdf": "cv" };
 
     const COMMANDS = {
       help: () => [ln(s(T.helpTitle, "h")), gap(),
@@ -416,24 +497,18 @@
         if (!p) return [ln(s(fmt(T.openNone, { name: args[0] || "" }), "err"), T.openTry, k("open ioc-router"), T.openOr, k("open hackngo"), ".")];
         return openUrl(args.includes("--source") || !p.demo ? p.repo : p.demo, p.name);
       },
-      certs: (args) => {
-        const all = args.includes("--all") || args.includes("-a");
-        const lines = [ln(s(fmt(T.certsActive, { n: C.certs.length }), "h")), gap(), ...C.certs.flatMap((c) => certLine(c))];
-        if (all) lines.push(gap(), ln(s(fmt(T.certsPast, { n: C.pastCerts.length }), "h")), gap(), ...C.pastCerts.flatMap((c) => certLine(c, true)));
-        else lines.push(gap(), ln(s(fmt(T.certsMore, { n: C.pastCerts.length }), "dim"), k("certs --all")));
-        return lines;
-      },
+      certs: () => [ln(s(fmt(T.certsTitle, { n: C.certs.length }), "h")), gap(), ...C.certs.flatMap(certLine)],
       skills: () => C.skills.map((g) => ln(s(pad(g.group, 14), "p"), g.items.join(", "))),
       writing: () => [ln(s(T.writingTitle, "h")), gap(), ...C.articles.map((x, i) => ln(s(`${String(i + 1).padStart(2, "0")}  `, "dim"), a(x.title, x.url))),
         gap(), ln(s(T.writingAll, "dim"), a(medium.text + " ↗", medium.url))],
       contact: () => [ln(s(pad(T.contactEmail, 11), "p"), a(C.links.email, "mailto:" + C.links.email)),
         ...C.links.profiles.map((p) => ln(s(pad(p.id, 11), "p"), a(p.text, p.url))),
         gap(), ln(s(U.contact.note, "dim"))],
-      cv: () => [ln(T.cvA, a("cv.pdf", "/cv.pdf"), s(T.cvB, "dim")), ln(s(T.cvWeb, "dim"), a("/cv/", "/cv/"))],
+      cv: () => { setTimeout(() => openApp("cv"), 120); return [ln(s("→ ", "ok"), T.cvA, { ...a("cv.pdf", "/cv.pdf"), dl: "Raihan-Rahman-CV.pdf" }, s(T.cvB, "dim"))]; },
       gui: () => { setTimeout(() => minWin("terminal"), reduceMotion ? 0 : 450); return [ln(s("→ ", "ok"), T.gui)]; },
       start: (args) => {
         const id = (args[0] || "").toLowerCase().replace(/[/.].*$/, "");
-        const map = { about: "about", experience: "experience", projects: "projects", certs: "certs", writing: "writing", portscan: "portscan", scanner: "portscan", contact: "contact", cv: "cv", archive: "archive" };
+        const map = { about: "about", experience: "experience", projects: "projects", certs: "certs", writing: "writing", portscan: "portscan", scanner: "portscan", contact: "contact", cv: "cv" };
         if (!own(map, id)) return [ln(T.startUsage, ...ARGS.start.flatMap((x) => [k(x, "start " + x), { t: " " }]))];
         setTimeout(() => openApp(map[id]), 120);
         return [ln(s("→ ", "ok"), fmt(T.starting, { label: APPS[map[id]].label }))];
@@ -476,8 +551,8 @@
     };
     Object.assign(COMMANDS, { socials: COMMANDS.contact, email: COMMANDS.contact, certifications: COMMANDS.certs, resume: COMMANDS.cv, logout: COMMANDS.exit });
     const HIDDEN = new Set(["sudo", "nmap", "rm", "exit", "logout", "socials", "email", "certifications", "resume", "pwd", "cd"]);
-    const ARGS = { open: ["ioc-router", "hackngo", "github"], theme: Object.keys(THEMES), certs: ["--all"], lang: ["en", "id"], cat: Object.keys(FILES),
-      start: ["about", "experience", "projects", "certs", "writing", "portscan", "contact", "cv", "archive"] };
+    const ARGS = { open: ["ioc-router", "hackngo", "github"], theme: Object.keys(THEMES), lang: ["en", "id"], cat: Object.keys(FILES),
+      start: ["about", "experience", "projects", "certs", "writing", "portscan", "contact", "cv"] };
 
     function openUrl(url, label) {
       let w = null; try { w = window.open(url, "_blank", "noopener"); } catch (e) { /* blocked */ }
@@ -491,7 +566,7 @@
     const stick = () => { screen.scrollTop = screen.scrollHeight; };
     function makeNode(seg) {
       let n;
-      if (seg.href) { n = document.createElement("a"); n.href = seg.href; if (/^https?:/.test(seg.href)) { n.target = "_blank"; n.rel = "noopener noreferrer"; } }
+      if (seg.href) { n = document.createElement("a"); n.href = seg.href; if (seg.dl) n.download = seg.dl; if (/^https?:/.test(seg.href)) { n.target = "_blank"; n.rel = "noopener noreferrer"; } }
       else if (seg.run) { n = document.createElement("button"); n.type = "button"; n.dataset.run = seg.run; }
       else n = document.createElement("span");
       if (seg.c) n.className = seg.c;
@@ -585,7 +660,7 @@
   async function bootSequence() {
     booting = true; bootSkip = reduceMotion; bootScr.classList.remove("out"); bootLog.replaceChildren();
     for (const line of U.boot) {
-      const t = fmt(line.t, { active: C.certs.length, past: C.pastCerts.length });
+      const t = fmt(line.t, { n: C.certs.length });
       bootLog.append(h("div", { class: line.tag === "warn" ? "w" : null }, t, line.tag === "ok" ? h("span", { class: "ok" }, "[ OK ]") : null));
       await sleep(t ? 110 : 60);
     }

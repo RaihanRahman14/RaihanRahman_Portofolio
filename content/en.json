@@ -121,18 +121,15 @@
     { "name": "Security Analyst Level 1 (SAL1)", "issuer": "TryHackMe", "date": "Oct 2026 – Oct 2029", "verify": "https://assets.tryhackme.com/certification-certificate/6adb90d3ac485ecb3bb413aa.pdf", "credentialId": "" },
     { "name": "SOC Level 1", "issuer": "TryHackMe", "date": "Oct 2026 – Oct 2029", "verify": "https://tryhackme.com/certificate/THM-LA5OOPWKYD", "credentialId": "" },
     { "name": "Microsoft Sentinel: Complete Azure Introduction", "issuer": "Packt", "date": "Apr 2026", "verify": "https://www.coursera.org/account/accomplishments/verify/9X6BF7HS85X1", "credentialId": "" },
+    { "name": "Introduction to L1 SOC", "issuer": "Jadi Hacker", "date": "Oct 2025 – Oct 2026", "verify": "https://jadihacker.id/certificate/jh-soc-b09-10/", "credentialId": "" },
+    { "name": "Security Manpower Training Program", "issuer": "INKOR", "date": "Aug 2025 – Aug 2026", "verify": "", "credentialId": "SMTP2025-077RRSP" },
     { "name": "DevOps", "issuer": "ID-Networkers", "date": "Jul 2025", "verify": "", "credentialId": "CERT0523216971" },
     { "name": "Linux System Administrator", "issuer": "ID-Networkers", "date": "Jul 2025", "verify": "", "credentialId": "CERT0521716972" },
     { "name": "EF SET English — C1 Advanced (63/100)", "issuer": "EF SET", "date": "May 2025", "verify": "https://cert.efset.org/en/ko8UAS", "credentialId": "" },
-    { "name": "Introduction to Information Security", "issuer": "Cyber Academy Indonesia", "date": "Mar 2023", "verify": "https://www.cyberacademy.id/certificate/PKMI1103230429", "credentialId": "" }
-  ],
-
-  "pastCerts": [
-    { "name": "Certified Ethical Hacker (CEH)", "issuer": "EC-Council", "date": "Jul 2023 – Jun 2026", "verify": "https://aspen.eccouncil.org/Certificate/Certificate?a=eof6foV0K5/d/w5hmSyIRQ==", "credentialId": "" },
-    { "name": "Introduction to L1 SOC", "issuer": "Jadi Hacker", "date": "Oct 2025 – Oct 2026", "verify": "https://jadihacker.id/certificate/jh-soc-b09-10/", "credentialId": "" },
-    { "name": "Security Manpower Training Program", "issuer": "INKOR", "date": "Aug 2025 – Aug 2026", "verify": "", "credentialId": "SMTP2025-077RRSP" },
     { "name": "Android Penetration Testing", "issuer": "Jadi Hacker", "date": "Apr 2025 – Apr 2026", "verify": "https://jadihacker.id/certificate/jh-apt-02-006/", "credentialId": "" },
-    { "name": "Web Penetration Tester", "issuer": "Jadi Hacker", "date": "Jan 2025 – Jan 2026", "verify": "https://jadihacker.id/certificate/jh-wpt-19-021/", "credentialId": "" }
+    { "name": "Web Penetration Tester", "issuer": "Jadi Hacker", "date": "Jan 2025 – Jan 2026", "verify": "https://jadihacker.id/certificate/jh-wpt-19-021/", "credentialId": "" },
+    { "name": "Certified Ethical Hacker (CEH)", "issuer": "EC-Council", "date": "Jul 2023 – Jun 2026", "verify": "https://aspen.eccouncil.org/Certificate/Certificate?a=eof6foV0K5/d/w5hmSyIRQ==", "credentialId": "" },
+    { "name": "Introduction to Information Security", "issuer": "Cyber Academy Indonesia", "date": "Mar 2023", "verify": "https://www.cyberacademy.id/certificate/PKMI1103230429", "credentialId": "" }
   ],
 
   "skills": [
@@ -182,7 +179,6 @@
     "projectsHeading": "Projects",
     "educationHeading": "Education",
     "certsHeading": "Certifications",
-    "pastCertsHeading": "Past certifications",
     "skillsHeading": "Skills",
     "stackLabel": "Stack: ",
     "demoLabel": "Live demo: ",
@@ -217,12 +213,11 @@
       "writing": { "title": "~/writing — feed", "label": "writing/" },
       "portscan": { "title": "Port Scanner — target: raihan", "label": "Port Scanner" },
       "contact": { "title": "contact.vcf", "label": "contact.vcf" },
-      "cv": { "title": "cv.pdf", "label": "cv.pdf" },
-      "archive": { "title": "~/archive — past certifications", "label": "archive/" }
+      "cv": { "title": "cv.pdf — Raihan Rahman", "label": "cv.pdf" }
     },
 
     "win": { "back": "back", "backLabel": "Back to home", "min": "Minimize", "max": "Maximize", "close": "Close" },
-    "menu": { "terminal": "Open Terminal", "about": "About Raihan", "theme": "Theme", "restart": "Restart RaihanOS" },
+    "menu": { "terminal": "Open Terminal", "about": "About Raihan", "theme": "Theme", "lang": "Language", "langSelf": "English", "restart": "Restart RaihanOS" },
 
     "about": { "projects": "See projects", "contact": "Contact" },
     "experience": { "tail": "$ tail -n 50 /var/log/raihan/experience.log", "level": "INFO" },
@@ -234,12 +229,9 @@
       "more": "More on GitHub ↗"
     },
     "certs": {
-      "intro": "{n} active certifications. Click a stamp to verify with the issuer.",
-      "pastIntro": "Expired certifications, kept for the record. Verification links still work where the issuer keeps them.",
+      "intro": "{n} certifications. Click a stamp to verify with the issuer.",
       "verified": "VERIFIED ✓",
-      "expired": "EXPIRED · VERIFY ↗",
-      "id": "ID {id}",
-      "more": "+ {n} past certifications in "
+      "id": "ID {id}"
     },
     "writing": {
       "intro": "{n} articles on OSINT, threat intel and security operations",
@@ -253,10 +245,13 @@
       "note": "Open to opportunities in security operations, consulting and GRC. Email is fastest."
     },
     "cvApp": {
-      "meta": "A4 · generated from this site's content · no phone number or ID numbers",
-      "desc": "Summary, experience, projects, education, certifications and skills on two pages.",
-      "download": "Download cv.pdf",
-      "web": "View web version"
+      "label": "CV, page view",
+      "download": "Download CV",
+      "toolbar": "PDF controls",
+      "page": "{n} / {total}",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit to width"
     },
     "scan": {
       "heading": "nmap -sV raihan",
@@ -276,7 +271,7 @@
       { "t": "RaihanOS BIOS v2026.10 — POST", "tag": "" },
       { "t": "CPU: caffeine-powered analyst core @ 12h shifts", "tag": "" },
       { "t": "Memory test: 11 threat-intel providers ", "tag": "ok" },
-      { "t": "Checking certifications: {active} active, {past} archived ", "tag": "ok" },
+      { "t": "Checking certifications: {n} verified ", "tag": "ok" },
       { "t": "Mounting /home/raihan ", "tag": "ok" },
       { "t": "Starting portfolio.service ", "tag": "ok" },
       { "t": "", "tag": "" },
@@ -302,11 +297,11 @@
         { "cmd": "education", "desc": "university", "run": "education" },
         { "cmd": "projects", "desc": "things I've built", "run": "projects" },
         { "cmd": "open <name>", "desc": "open a project (try: open ioc-router)", "run": "open ioc-router" },
-        { "cmd": "certs", "desc": "active certifications (certs --all for past)", "run": "certs" },
+        { "cmd": "certs", "desc": "certifications, with verification links", "run": "certs" },
         { "cmd": "skills", "desc": "tools and frameworks", "run": "skills" },
         { "cmd": "writing", "desc": "articles on Medium", "run": "writing" },
         { "cmd": "contact", "desc": "email and socials", "run": "contact" },
-        { "cmd": "cv", "desc": "download my CV (PDF)", "run": "cv" },
+        { "cmd": "cv", "desc": "view or download my CV (PDF)", "run": "cv" },
         { "cmd": "gui", "desc": "minimise the terminal, show the desktop", "run": "gui" },
         { "cmd": "start <app>", "desc": "open a desktop app (start portscan)", "run": "start portscan" },
         { "cmd": "theme <name>", "desc": "change colours (theme to list)", "run": "theme" },
@@ -327,9 +322,7 @@
       "opening": "Opening {label}: ",
       "openBlocked": "  (if nothing opened, click the link above)",
 
-      "certsActive": "Active certifications ({n})",
-      "certsPast": "Past certifications ({n})",
-      "certsMore": "+ {n} past certifications (incl. CEH). Run ",
+      "certsTitle": "Certifications ({n})",
       "certVerify": "verify ↗",
       "certId": "ID {id}",
 
@@ -337,9 +330,8 @@
       "writingAll": "All articles: ",
       "contactEmail": "email",
 
-      "cvA": "Downloading ",
+      "cvA": "Opening the CV viewer. Download: ",
       "cvB": " — generated from this site's content, no phone or ID numbers.",
-      "cvWeb": "Web version: ",
 
       "gui": "Minimising terminal. Bring it back from the taskbar or the Terminal icon.",
       "startUsage": "usage: start <app>   apps: ",
@@ -388,7 +380,6 @@
       "projects": "Projects",
       "education": "Education",
       "certs": "Certifications",
-      "pastCerts": "Past certifications",
       "skills": "Skills",
       "writing": "Writing",
       "contact": "Contact",

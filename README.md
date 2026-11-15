@@ -43,8 +43,8 @@ public/                    the deployed site
 
 Common edits:
 
-- **Add a certificate:** add an object to `certs` (active) or `pastCerts` (expired) in both
-  files. Use `verify` for a verification URL, or leave it `""` and fill `credentialId` instead.
+- **Add a certificate:** add an object to `certs` in both files (newest first; the list order is
+  the display order on the site and the CV). Use `verify` for a verification URL, or leave it `""` and fill `credentialId` instead.
 - **Add an article:** add `{ "title": …, "url": … }` to `articles`.
 - **Add a project:** copy an entry in `projects`. Use `""` for `demo` or `why` and `[]` for
   `pipeline` when the project doesn't have one.
@@ -90,6 +90,11 @@ certs and skills). To refresh `public/cv.pdf`:
 2. Press Ctrl+P and choose **Save as PDF**, paper **A4**, margins **None**, with
    **Background graphics** turned off.
 3. Save it as `public/cv.pdf` and commit it.
+
+The cv.pdf app inside RaihanOS is a page viewer, not an embedded PDF (the CSP blocks frames and
+many phones can't show PDFs inline). The generator puts the same CV markup into every page as
+`<template id="tpl-cv">` and `os.js` lays it out on A4 sheets, so the viewer always matches
+`/cv/`. Re-export `cv.pdf` whenever the CV content changes so the download matches too.
 
 ## Images
 

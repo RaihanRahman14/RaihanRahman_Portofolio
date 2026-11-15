@@ -121,18 +121,15 @@
     { "name": "Security Analyst Level 1 (SAL1)", "issuer": "TryHackMe", "date": "Okt 2026 – Okt 2029", "verify": "https://assets.tryhackme.com/certification-certificate/6adb90d3ac485ecb3bb413aa.pdf", "credentialId": "" },
     { "name": "SOC Level 1", "issuer": "TryHackMe", "date": "Okt 2026 – Okt 2029", "verify": "https://tryhackme.com/certificate/THM-LA5OOPWKYD", "credentialId": "" },
     { "name": "Microsoft Sentinel: Complete Azure Introduction", "issuer": "Packt", "date": "Apr 2026", "verify": "https://www.coursera.org/account/accomplishments/verify/9X6BF7HS85X1", "credentialId": "" },
+    { "name": "Introduction to L1 SOC", "issuer": "Jadi Hacker", "date": "Okt 2025 – Okt 2026", "verify": "https://jadihacker.id/certificate/jh-soc-b09-10/", "credentialId": "" },
+    { "name": "Security Manpower Training Program", "issuer": "INKOR", "date": "Agu 2025 – Agu 2026", "verify": "", "credentialId": "SMTP2025-077RRSP" },
     { "name": "DevOps", "issuer": "ID-Networkers", "date": "Jul 2025", "verify": "", "credentialId": "CERT0523216971" },
     { "name": "Linux System Administrator", "issuer": "ID-Networkers", "date": "Jul 2025", "verify": "", "credentialId": "CERT0521716972" },
     { "name": "EF SET English — C1 Advanced (63/100)", "issuer": "EF SET", "date": "Mei 2025", "verify": "https://cert.efset.org/en/ko8UAS", "credentialId": "" },
-    { "name": "Introduction to Information Security", "issuer": "Cyber Academy Indonesia", "date": "Mar 2023", "verify": "https://www.cyberacademy.id/certificate/PKMI1103230429", "credentialId": "" }
-  ],
-
-  "pastCerts": [
-    { "name": "Certified Ethical Hacker (CEH)", "issuer": "EC-Council", "date": "Jul 2023 – Jun 2026", "verify": "https://aspen.eccouncil.org/Certificate/Certificate?a=eof6foV0K5/d/w5hmSyIRQ==", "credentialId": "" },
-    { "name": "Introduction to L1 SOC", "issuer": "Jadi Hacker", "date": "Okt 2025 – Okt 2026", "verify": "https://jadihacker.id/certificate/jh-soc-b09-10/", "credentialId": "" },
-    { "name": "Security Manpower Training Program", "issuer": "INKOR", "date": "Agu 2025 – Agu 2026", "verify": "", "credentialId": "SMTP2025-077RRSP" },
     { "name": "Android Penetration Testing", "issuer": "Jadi Hacker", "date": "Apr 2025 – Apr 2026", "verify": "https://jadihacker.id/certificate/jh-apt-02-006/", "credentialId": "" },
-    { "name": "Web Penetration Tester", "issuer": "Jadi Hacker", "date": "Jan 2025 – Jan 2026", "verify": "https://jadihacker.id/certificate/jh-wpt-19-021/", "credentialId": "" }
+    { "name": "Web Penetration Tester", "issuer": "Jadi Hacker", "date": "Jan 2025 – Jan 2026", "verify": "https://jadihacker.id/certificate/jh-wpt-19-021/", "credentialId": "" },
+    { "name": "Certified Ethical Hacker (CEH)", "issuer": "EC-Council", "date": "Jul 2023 – Jun 2026", "verify": "https://aspen.eccouncil.org/Certificate/Certificate?a=eof6foV0K5/d/w5hmSyIRQ==", "credentialId": "" },
+    { "name": "Introduction to Information Security", "issuer": "Cyber Academy Indonesia", "date": "Mar 2023", "verify": "https://www.cyberacademy.id/certificate/PKMI1103230429", "credentialId": "" }
   ],
 
   "skills": [
@@ -182,7 +179,6 @@
     "projectsHeading": "Proyek",
     "educationHeading": "Pendidikan",
     "certsHeading": "Sertifikasi",
-    "pastCertsHeading": "Sertifikasi lampau",
     "skillsHeading": "Keahlian",
     "stackLabel": "Stack: ",
     "demoLabel": "Demo: ",
@@ -217,12 +213,11 @@
       "writing": { "title": "~/writing — tulisan", "label": "writing/" },
       "portscan": { "title": "Port Scanner — target: raihan", "label": "Port Scanner" },
       "contact": { "title": "contact.vcf", "label": "contact.vcf" },
-      "cv": { "title": "cv.pdf", "label": "cv.pdf" },
-      "archive": { "title": "~/archive — sertifikasi lampau", "label": "archive/" }
+      "cv": { "title": "cv.pdf — Raihan Rahman", "label": "cv.pdf" }
     },
 
     "win": { "back": "kembali", "backLabel": "Kembali ke beranda", "min": "Kecilkan", "max": "Perbesar", "close": "Tutup" },
-    "menu": { "terminal": "Buka Terminal", "about": "Tentang Raihan", "theme": "Tema", "restart": "Mulai ulang RaihanOS" },
+    "menu": { "terminal": "Buka Terminal", "about": "Tentang Raihan", "theme": "Tema", "lang": "Bahasa", "langSelf": "Bahasa Indonesia", "restart": "Mulai ulang RaihanOS" },
 
     "about": { "projects": "Lihat proyek", "contact": "Kontak" },
     "experience": { "tail": "$ tail -n 50 /var/log/raihan/experience.log", "level": "INFO" },
@@ -234,12 +229,9 @@
       "more": "Lainnya di GitHub ↗"
     },
     "certs": {
-      "intro": "{n} sertifikasi aktif. Klik cap untuk memverifikasi ke penerbitnya.",
-      "pastIntro": "Sertifikasi yang sudah kedaluwarsa, disimpan sebagai catatan. Tautan verifikasi masih berfungsi selama penerbit menyimpannya.",
+      "intro": "{n} sertifikasi. Klik cap untuk memverifikasi ke penerbitnya.",
       "verified": "TERVERIFIKASI ✓",
-      "expired": "KEDALUWARSA · CEK ↗",
-      "id": "ID {id}",
-      "more": "+ {n} sertifikasi lampau di "
+      "id": "ID {id}"
     },
     "writing": {
       "intro": "{n} artikel tentang OSINT, threat intel dan security operations",
@@ -253,10 +245,13 @@
       "note": "Terbuka untuk peluang di security operations, consulting dan GRC. Email paling cepat."
     },
     "cvApp": {
-      "meta": "A4 · dibuat dari konten situs ini · tanpa nomor telepon atau nomor identitas",
-      "desc": "Ringkasan, pengalaman, proyek, pendidikan, sertifikasi dan keahlian dalam dua halaman (bahasa Inggris).",
-      "download": "Unduh cv.pdf",
-      "web": "Lihat versi web"
+      "label": "CV, tampilan halaman",
+      "download": "Unduh CV",
+      "toolbar": "Kontrol PDF",
+      "page": "{n} / {total}",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
+      "fit": "Sesuaikan lebar"
     },
     "scan": {
       "heading": "nmap -sV raihan",
@@ -276,7 +271,7 @@
       { "t": "RaihanOS BIOS v2026.10 — POST", "tag": "" },
       { "t": "CPU: inti analis bertenaga kafein @ shift 12 jam", "tag": "" },
       { "t": "Tes memori: 11 penyedia threat intel ", "tag": "ok" },
-      { "t": "Memeriksa sertifikasi: {active} aktif, {past} diarsipkan ", "tag": "ok" },
+      { "t": "Memeriksa sertifikasi: {n} terverifikasi ", "tag": "ok" },
       { "t": "Mounting /home/raihan ", "tag": "ok" },
       { "t": "Menjalankan portfolio.service ", "tag": "ok" },
       { "t": "", "tag": "" },
@@ -302,11 +297,11 @@
         { "cmd": "education", "desc": "universitas", "run": "education" },
         { "cmd": "projects", "desc": "hal-hal yang saya buat", "run": "projects" },
         { "cmd": "open <name>", "desc": "buka sebuah proyek (coba: open ioc-router)", "run": "open ioc-router" },
-        { "cmd": "certs", "desc": "sertifikasi aktif (certs --all untuk yang lampau)", "run": "certs" },
+        { "cmd": "certs", "desc": "sertifikasi, beserta tautan verifikasi", "run": "certs" },
         { "cmd": "skills", "desc": "tools dan framework", "run": "skills" },
         { "cmd": "writing", "desc": "artikel di Medium", "run": "writing" },
         { "cmd": "contact", "desc": "email dan media sosial", "run": "contact" },
-        { "cmd": "cv", "desc": "unduh CV saya (PDF)", "run": "cv" },
+        { "cmd": "cv", "desc": "lihat atau unduh CV saya (PDF)", "run": "cv" },
         { "cmd": "gui", "desc": "kecilkan terminal, tampilkan desktop", "run": "gui" },
         { "cmd": "start <app>", "desc": "buka aplikasi desktop (start portscan)", "run": "start portscan" },
         { "cmd": "theme <name>", "desc": "ganti warna (theme untuk daftar)", "run": "theme" },
@@ -327,9 +322,7 @@
       "opening": "Membuka {label}: ",
       "openBlocked": "  (kalau tidak terbuka, klik tautan di atas)",
 
-      "certsActive": "Sertifikasi aktif ({n})",
-      "certsPast": "Sertifikasi lampau ({n})",
-      "certsMore": "+ {n} sertifikasi lampau (termasuk CEH). Jalankan ",
+      "certsTitle": "Sertifikasi ({n})",
       "certVerify": "verifikasi ↗",
       "certId": "ID {id}",
 
@@ -337,9 +330,8 @@
       "writingAll": "Semua artikel: ",
       "contactEmail": "email",
 
-      "cvA": "Mengunduh ",
+      "cvA": "Membuka penampil CV. Unduh: ",
       "cvB": " — dibuat dari konten situs ini, tanpa nomor telepon atau nomor identitas.",
-      "cvWeb": "Versi web: ",
 
       "gui": "Mengecilkan terminal. Buka lagi lewat taskbar atau ikon Terminal.",
       "startUsage": "cara pakai: start <app>   aplikasi: ",
@@ -388,7 +380,6 @@
       "projects": "Proyek",
       "education": "Pendidikan",
       "certs": "Sertifikasi",
-      "pastCerts": "Sertifikasi lampau",
       "skills": "Keahlian",
       "writing": "Tulisan",
       "contact": "Kontak",

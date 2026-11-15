@@ -130,7 +130,23 @@ body[data-term="paper"] .win { box-shadow: 0 18px 40px rgba(20,30,50,.18), 0 2px
 .cert { position: relative; border: 1px solid var(--border); border-radius: 10px; padding: 14px 14px 12px; background: var(--panel); display: flex; flex-direction: column; gap: 10px; }
 .cert .stamp { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 3px 8px; border: 1.5px solid var(--accent); color: var(--accent); border-radius: 4px; transform: rotate(-3deg); text-decoration: none; }
 .cert .stamp.idonly { border-color: var(--dim); color: var(--dim); transform: none; font-weight: 400; letter-spacing: 0; }
-.cert.past .stamp { border-color: var(--dim); color: var(--dim); }
+
+/* cv.pdf viewer: A4 sheets (styled by cv.css) on a scrolling desk, floating download + zoom bar */
+.pdfv { position: relative; height: 100%; background: color-mix(in srgb, var(--bg) 82%, #000); }
+body[data-term="paper"] .pdfv { background: #C9D0DA; }
+.pdfv .scroller { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; }
+.pdfv .scroller:focus-visible { outline-offset: -3px; }
+.pdfv .pages { width: max-content; min-width: 100%; box-sizing: border-box; padding: 64px 16px 84px; }
+.pdfv .stack { width: max-content; margin: 0 auto; }
+.pdfv .sheet { width: 210mm; height: 297mm; padding: 12mm 15mm; overflow: hidden; margin: 0 0 16px; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+.pdfv .sheet > :first-child, .pdfv .sheet > section > :first-child { margin-top: 0; }
+.pdfv .dl { position: absolute; top: 12px; right: 22px; z-index: 2; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.pdfv .tools { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2; display: flex; align-items: center; gap: 2px; padding: 4px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--panel); box-shadow: 0 6px 18px rgba(0,0,0,.35); white-space: nowrap; }
+.pdfv .tools button { width: 36px; height: 34px; display: grid; place-items: center; background: none; border: 0; border-radius: 6px; cursor: pointer; color: var(--fg); }
+.pdfv .tools button:hover { background: var(--border); }
+.pdfv .tools .count, .pdfv .tools .pct { font-size: 12px; color: var(--dim); padding: 0 8px; min-width: 6ch; text-align: center; font-variant-numeric: tabular-nums; }
+.pdfv .tools .sep { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--border); }
 
 .log { font-size: 13px; }
 .log .entry { display: grid; grid-template-columns: 150px 1fr; gap: 4px 16px; padding: 14px 0; border-bottom: 1px dashed var(--border); }
@@ -188,6 +204,8 @@ body[data-term="paper"] .win { box-shadow: 0 18px 40px rgba(20,30,50,.18), 0 2px
   .explorer nav { flex: none; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); }
   .explorer nav .more { margin-top: 0; margin-left: auto; }
   .log .entry { grid-template-columns: 1fr; }
+  .pdfv .pages { padding: 60px 8px 76px; }
+  .pdfv .dl { right: 12px; }
   #cmd { font-size: 16px; }
   .chips .lead, .taskbar .hint { display: none; }
   .topbar .stat.on { display: none; }

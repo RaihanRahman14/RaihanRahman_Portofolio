@@ -265,7 +265,7 @@ def text_block(c: dict) -> Markup:
             el("ul", None, [el("li", None, pt) for pt in e["points"]])) for e in c["experience"]]),
         section("projects", projects),
         section("education", el("p", None, el("b", None, edu["school"]), " — ", edu["degree"], " · ", edu["when"])),
-        section("certs", cert_items(c["certs"], t), el("h3", None, t["pastCerts"]), cert_items(c["pastCerts"], t)),
+        section("certs", cert_items(c["certs"], t)),
         section("skills", el("dl", None, [[el("dt", None, s["label"]), el("dd", None, ", ".join(s["items"]))] for s in c["skills"]])),
         section("writing",
             el("ol", None, [el("li", None, ext(a["title"], a["url"])) for a in c["articles"]]),
@@ -327,7 +327,6 @@ def cv_block(c: dict) -> Markup:
         section(v["educationHeading"], el("div", {"class": "item"},
             head(edu["school"], edu["when"]), el("p", None, edu["degree"]))),
         section(v["certsHeading"], cert_list(c["certs"])),
-        section(v["pastCertsHeading"], cert_list(c["pastCerts"])),
         section(v["skillsHeading"], el("dl", {"class": "skills"},
             [[el("dt", None, s["label"]), el("dd", None, ", ".join(s["items"]))] for s in c["skills"]])),
         el("footer", {"class": "noprint"},
@@ -367,18 +366,21 @@ def build() -> tuple[dict[Path, str], list[str]]:
         "css_cv": versioned("cv.css"),
         "js_os": versioned("os.js"),
     }
+    cv = content[CV_LANG]
+    cv_markup = cv_block(cv)
     for lang, c in content.items():
         js = js_data(c)
         outputs[ASSETS / f"content.{lang}.js"] = js
         blocks = {**common,
                   "canonical": page_url(c),
                   "js_content": versioned(f"content.{lang}.js", js.encode("utf-8")),
-                  "text": text_block(c)}
+                  "text": text_block(c),
+                  # Same markup as /cv/ and cv.pdf, inert until the cv.pdf viewer app lays it out as pages.
+                  "cv_tpl": el("template", {"id": "tpl-cv"}, cv_markup)}
         page_dir = PUBLIC / c["path"].strip("/")
         outputs[page_dir / "index.html"] = fill("page.html", c, blocks)
 
-    cv = content[CV_LANG]
-    outputs[PUBLIC / "cv" / "index.html"] = fill("cv.html", cv, {**common, "canonical": SITE + "/cv/", "cv": cv_block(cv)})
+    outputs[PUBLIC / "cv" / "index.html"] = fill("cv.html", cv, {**common, "canonical": SITE + "/cv/", "cv": cv_markup})
     return outputs, warnings
 
 
