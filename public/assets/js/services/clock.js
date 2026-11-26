@@ -7,7 +7,10 @@
   OS.startClock = (el) => {
     const { timeZone, suffix, everyMs } = OS.config.clock;
     const tick = () => {
-      try { el.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone }).format(new Date()) + suffix; }
+      try {
+        const time = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone });
+        el.textContent = time.format(new Date()) + suffix;
+      }
       catch (e) { /* no Intl tz */ }
     };
     tick(); setInterval(tick, everyMs);

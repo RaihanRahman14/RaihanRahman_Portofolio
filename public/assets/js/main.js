@@ -41,7 +41,8 @@
     template: $("tpl-term"), live: $("live"), content, env, theme, apps,
     openApp, minWin: (id) => wm.minimize(id),
   });
-  const boot = OS.createBoot({ screen: $("boot"), log: $("bootlog"), lines: content.U.boot, certCount: C.certs.length, env });
+  const boot = OS.createBoot({
+    screen: $("boot"), log: $("bootlog"), lines: content.U.boot, certCount: C.certs.length, env });
 
   function launchTerminal() {
     const w = wm.open("terminal"); w.el.classList.add("max"); wall.update();
@@ -56,6 +57,9 @@
   /* ---------- go ---------- */
   wall.readColors(); wall.size();
   let seen = false;
-  try { seen = sessionStorage.getItem(OS.config.storage.booted) === "1"; sessionStorage.setItem(OS.config.storage.booted, "1"); } catch (e) { /* ignore */ }
+  try {   // the boot screen plays once per browser session
+    seen = sessionStorage.getItem(OS.config.storage.booted) === "1";
+    sessionStorage.setItem(OS.config.storage.booted, "1");
+  } catch (e) { /* storage unavailable: always boot */ }
   (seen ? Promise.resolve(boot.hide()) : boot.run()).then(() => { launchTerminal(); terminal.start(); });
 })();

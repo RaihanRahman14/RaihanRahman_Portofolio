@@ -8,6 +8,7 @@ from . import config
 from .config import ASSETS, CV_LANG, LANGS, MARKER, PUBLIC, SITE
 from .content import load, same_shape, validate
 from .markup import el
+from .schema import check_schema
 from .templating import fill, versioned
 from .views.cv import cv_block
 from .views.head import scripts, stylesheets
@@ -57,6 +58,7 @@ def build() -> tuple[dict[Path, str], list[str]]:
     content = {lang: load(lang) for lang in LANGS}
     warnings: list[str] = []
     for lang, c in content.items():
+        check_schema(c, f"{lang}.json", with_cv=lang == CV_LANG)
         warnings += validate(c, f"{lang}.json")
     same_shape(content["en"], content["id"])
 

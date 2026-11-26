@@ -19,12 +19,18 @@
         h("div", { class: "row" },
           p.demo ? ext(U.projects.demo, p.demo, "btn primary") : null,
           ext(U.projects.source, p.repo, "btn")),
-        p.pipeline.length ? h("div", { class: "pipeline" }, h("div", { class: "dim" }, U.projects.pipeline), p.pipeline.map((s) => h("div", null, h("span", null, "→ "), s))) : null,
+        p.pipeline.length
+          ? h("div", { class: "pipeline" }, h("div", { class: "dim" }, U.projects.pipeline),
+            p.pipeline.map((s) => h("div", null, h("span", null, "→ "), s)))
+          : null,
       ].filter(Boolean));
       pane.scrollTop = 0;
     };
     const nav = h("nav", { "aria-label": U.projects.nav },
-      C.projects.map((p) => { const b = h("button", { type: "button", "data-id": p.id, on: { click: () => show(p) } }, icon("folder"), p.name); navBtns.push(b); return b; }),
+      C.projects.map((p) => {
+        const b = h("button", { type: "button", "data-id": p.id, on: { click: () => show(p) } }, icon("folder"), p.name);
+        navBtns.push(b); return b;
+      }),
       ext(U.projects.more, profile("github").url, "btn more"));
     show(C.projects[0]);
     return h("div", { class: "explorer" }, nav, pane);

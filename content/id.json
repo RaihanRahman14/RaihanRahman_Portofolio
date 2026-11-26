@@ -29,7 +29,11 @@
   },
 
   "about": [
-    "Saya bekerja sebagai SOC analyst Level 1 di divisi Managed Security Services Compnet, memantau dan melakukan triase alert di berbagai lingkungan enterprise dengan shift bergilir 24/7.",
+    [
+      "Saya bekerja sebagai SOC analyst Level 1 di divisi Managed Security Services ",
+      { "text": "Nusantara Compnet", "url": "https://www.linkedin.com/company/pt-nusantara-compnet-integrator" },
+      ", memantau dan melakukan triase alert di berbagai lingkungan enterprise dengan shift bergilir 24/7."
+    ],
     "Sebagian besar waktu saya ada di Azure Sentinel: menulis KQL untuk menelusuri log, memastikan sebuah deteksi benar-benar valid, dan memutuskan apa yang perlu dieskalasi ke L2. Alert datang dari FortiGate, Cisco Firepower, Trend Micro Vision One, SentinelOne, CrowdStrike, Bitdefender dan Azure WAF.",
     "Kasus nyata yang pernah saya tangani antara lain penghapusan shadow copy di endpoint (sering kali langkah terakhir sebelum ransomware dijalankan), percobaan eksploitasi Log4Shell, serta SQL injection, command injection dan path traversal yang menyasar WAF. Bila perlu, saya mengambil tindakan containment: memblokir IP, menjalankan scan perangkat, dan mengisolasi host.",
     "Banyak alert ternyata tidak berbahaya, dan menutupnya dengan benar adalah keahlian tersendiri: membuktikan aktivitasnya aman, lalu menulis exclusion agar alert yang sama tidak muncul lagi di shift berikutnya. Saya memetakan temuan ke MITRE ATT&CK dan mengikuti NIST SP 800-61r3.",
@@ -160,6 +164,12 @@
     { "title": "Dark Web Diaries: Where Your Password Goes After You Forget It", "url": "https://medium.com/@minzelo14/dark-web-diaries-where-your-password-goes-after-you-forget-it-f314f2bcc7c8" }
   ],
 
+  "connections": [
+    { "group": "senior", "label": "Senior", "people": [
+      { "name": "nyferin", "url": "https://nyferin.link/", "role": "SOC L1", "org": "Nusantara Compnet", "orgUrl": "https://www.linkedin.com/company/pt-nusantara-compnet-integrator", "note": "Analis SOC L1 yang berpengalaman dan mentor yang hebat" }
+    ] }
+  ],
+
   "themes": [
     { "id": "nightshift", "desc": "biru tinta, prompt amber (bawaan)" },
     { "id": "sentinel", "desc": "nuansa biru azure, untuk jam-jam KQL" },
@@ -208,9 +218,10 @@
       "terminal": { "title": "Terminal — hacker@raihanrahman", "label": "Terminal" },
       "about": { "title": "about.txt", "label": "about.txt" },
       "experience": { "title": "experience.log", "label": "experience.log" },
-      "projects": { "title": "~/projects", "label": "projects/" },
-      "certs": { "title": "~/certs — terverifikasi", "label": "certs/" },
-      "writing": { "title": "~/writing — tulisan", "label": "writing/" },
+      "projects": { "title": "~/projects", "label": "projects" },
+      "certs": { "title": "~/certs — terverifikasi", "label": "certs" },
+      "writing": { "title": "~/writing — tulisan", "label": "writing" },
+      "connections": { "title": "~/connections — koneksi", "label": "connections" },
       "portscan": { "title": "Port Scanner — target: raihan", "label": "Port Scanner" },
       "contact": { "title": "contact.vcf", "label": "contact.vcf" },
       "cv": { "title": "cv.pdf — Raihan Rahman", "label": "cv.pdf" }
@@ -237,6 +248,7 @@
       "intro": "{n} artikel tentang OSINT, threat intel dan security operations",
       "all": "Semua artikel di Medium ↗"
     },
+    "connections": { "at": " di " },
     "contact": {
       "email": "EMAIL",
       "copy": "salin",
@@ -300,6 +312,7 @@
         { "cmd": "certs", "desc": "sertifikasi, beserta tautan verifikasi", "run": "certs" },
         { "cmd": "skills", "desc": "tools dan framework", "run": "skills" },
         { "cmd": "writing", "desc": "artikel di Medium", "run": "writing" },
+        { "cmd": "connections", "desc": "orang-orang yang pernah bekerja dengan saya", "run": "connections" },
         { "cmd": "contact", "desc": "email dan media sosial", "run": "contact" },
         { "cmd": "cv", "desc": "lihat atau unduh CV saya (PDF)", "run": "cv" },
         { "cmd": "gui", "desc": "kecilkan terminal, tampilkan desktop", "run": "gui" },
@@ -328,6 +341,7 @@
 
       "writingTitle": "Artikel di Medium",
       "writingAll": "Semua artikel: ",
+      "connectionsTitle": "Koneksi",
       "contactEmail": "email",
 
       "cvA": "Membuka penampil CV. Unduh: ",
@@ -382,6 +396,7 @@
       "certs": "Sertifikasi",
       "skills": "Keahlian",
       "writing": "Tulisan",
+      "connections": "Koneksi",
       "contact": "Kontak",
       "stack": "Stack: ",
       "pipeline": "Alur analisis",

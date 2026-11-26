@@ -29,7 +29,11 @@
   },
 
   "about": [
-    "I work as a Level 1 SOC analyst in Compnet's Managed Security Services division, monitoring and triaging alerts across multiple enterprise environments on rotating 24/7 shifts.",
+    [
+      "I work as a Level 1 SOC analyst in ",
+      { "text": "Nusantara Compnet", "url": "https://www.linkedin.com/company/pt-nusantara-compnet-integrator" },
+      "'s Managed Security Services division, monitoring and triaging alerts across multiple enterprise environments on rotating 24/7 shifts."
+    ],
     "Most of my day is spent in Azure Sentinel: writing KQL to dig through logs, checking whether a detection holds up, and deciding what needs to go to L2. Alerts come in from FortiGate, Cisco Firepower, Trend Micro Vision One, SentinelOne, CrowdStrike, Bitdefender and Azure WAF.",
     "Real cases I've worked include shadow copy deletion on an endpoint (often the last step before ransomware detonates), Log4Shell exploitation attempts, and SQL injection, command injection and path traversal against WAFs. Where needed I've taken containment actions: blocking IPs, running device scans, isolating hosts.",
     "Plenty of alerts turn out to be nothing, and closing those correctly is its own skill: proving the activity is benign, then writing the exclusion so the same alert doesn't return next shift. I map findings to MITRE ATT&CK and follow NIST SP 800-61r3.",
@@ -160,6 +164,12 @@
     { "title": "Dark Web Diaries: Where Your Password Goes After You Forget It", "url": "https://medium.com/@minzelo14/dark-web-diaries-where-your-password-goes-after-you-forget-it-f314f2bcc7c8" }
   ],
 
+  "connections": [
+    { "group": "senior", "label": "Senior", "people": [
+      { "name": "nyferin", "url": "https://nyferin.link/", "role": "SOC L1", "org": "Nusantara Compnet", "orgUrl": "https://www.linkedin.com/company/pt-nusantara-compnet-integrator", "note": "An experienced SOC L1 Analyst and a great mentor" }
+    ] }
+  ],
+
   "themes": [
     { "id": "nightshift", "desc": "ink blue, amber prompt (default)" },
     { "id": "sentinel", "desc": "azure blues, for the KQL hours" },
@@ -171,20 +181,83 @@
   "cv": {
     "title": "Raihan Rahman — CV",
     "description": "CV of Raihan Rahman, Level 1 SOC analyst and Cybersecurity student at BINUS University.",
-    "headline": "SOC Analyst (L1) · Cybersecurity student at BINUS University",
     "location": "Jakarta, Indonesia",
-    "summary": "Level 1 SOC analyst (internship) in the Managed Security Services division of PT Nusantara Compnet Integrator, monitoring and triaging alerts across multiple enterprise environments on rotating 24/7 shifts. Investigates SIEM, EDR, firewall and WAF detections with KQL in Azure Sentinel, escalates confirmed incidents to L2 and tunes recurring false positives. Maps findings to MITRE ATT&CK and follows NIST SP 800-61r3. Working toward security consulting and GRC.",
+    "profiles": ["linkedin", "github", "tryhackme"],
+    "summary": "SOC Analyst (L1) intern and Cyber Security undergraduate with hands-on experience in multi-tenant SIEM monitoring (Microsoft Sentinel, KQL), EDR/XDR alert triage, WAF and NGFW log analysis, and incident escalation for enterprise clients. Builder of IOC Router, a Python threat intelligence enrichment tool adopted by the SOC team for daily triage. Background in penetration testing, CTF competitions, and campus security community leadership.",
+    "experience": [
+      {
+        "role": "Security Analyst L1 (Intern)",
+        "when": "Feb 2026 – Present",
+        "org": "PT Nusantara Compnet Integrator (Compnet) – Security Operations Center, Jakarta",
+        "points": [
+          "Performed real-time threat monitoring and alert triage in Microsoft Sentinel (multi-tenant SIEM) using KQL for investigations into suspicious VPN logins, credential stuffing, device anomalies, and unauthorized file access.",
+          "Triaged alerts across EDR/XDR platforms (SentinelOne, CrowdStrike Falcon, Trend Micro Vision One, Bitdefender GravityZone, Kaspersky) and NGFWs (Fortinet FortiGate, Cisco Firepower/FMC), issuing true/false positive verdicts.",
+          "Investigated true positives including rundll32 LOLBin loader activity (MITRE T1218.011), process injection, masquerading binaries, and VSS shadow copy deletion (ransomware staging), escalating to L2/L3 within client SLAs.",
+          "Executed response actions: endpoint isolation, IP blocking, on-demand scans, and SentinelOne exclusion tuning to reduce false positives from legitimate business processes.",
+          "Analyzed Azure, WatchGuard, and Huawei Cloud WAF alerts against OWASP ModSecurity CRS, covering Log4Shell (CVE-2021-44228), SQL injection, command injection, path traversal, and RCE attempts.",
+          "Enriched IOCs via VirusTotal, AbuseIPDB, Any.Run, urlscan.io, ThreatFox, MalwareBazaar, and Shodan; mapped behavior to MITRE ATT&CK and the Cyber Kill Chain.",
+          "Produced shift reports, client-facing incident and vulnerability reports (incl. Patch Tuesday CVE triage), and SOC documentation: decision-tree checklists, escalation workflows, and reusable KQL queries."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "id": "ioc-router",
+        "name": "IOC Router – Threat Intelligence Aggregator",
+        "tag": "Python, Streamlit",
+        "points": [
+          "Built a web app integrating 7+ threat intel APIs (VirusTotal, AbuseIPDB, urlscan.io, ThreatFox, MalwareBazaar, Shodan, DNSDumpster) for automated IOC enrichment; adopted by the Compnet SOC team for daily triage.",
+          "Added WAF log analysis with OWASP CRS scoring, a bulk healthcheck lookup mode, and a custom script runner module."
+        ]
+      },
+      {
+        "id": "hackngo",
+        "name": "Hack'n Go – Cyber Security Learning App",
+        "tag": "Team of 5, Open Source",
+        "points": [
+          "Co-developed a Duolingo-style, quiz-based web app teaching cyber security fundamentals to general audiences."
+        ]
+      }
+    ],
+    "education": {
+      "degree": "Bachelor of Computer Science (Cyber Security), BINUS University",
+      "when": "Expected Aug 2027",
+      "coursework": "Relevant coursework: Network Security, Penetration Testing (OWASP), Digital Forensics, Cyber Law, Software Engineering, Database Technology"
+    },
+    "certs": [
+      { "name": "Certified Ethical Hacker (CEH)", "issuer": "EC-Council", "date": "Jul 2023 – Jun 2026", "verify": "https://aspen.eccouncil.org/Certificate/Certificate?a=eof6foV0K5/d/w5hmSyIRQ==" },
+      { "name": "TryHackMe Security Analyst Level 1 (SAL1)", "issuer": "TryHackMe", "date": "2026", "verify": "https://assets.tryhackme.com/certification-certificate/6adb90d3ac485ecb3bb413aa.pdf" }
+    ],
+    "leadership": [
+      {
+        "role": "Chairman, Cyber Security Community (CSC) – BINUS University",
+        "when": "",
+        "points": [
+          "Led the community, organized National Cyber Week (NCW), a public CTF, and Student Community Service programs.",
+          "Ran a community outreach program at State Senior High School 85 Jakarta in collaboration with Teach For Indonesia.",
+          "CTF player (crypto, binary exploitation, reverse engineering, web, forensics, OSINT); writes security articles on Medium."
+        ]
+      }
+    ],
+    "skills": [
+      { "label": "SIEM / SOC", "items": "Microsoft Sentinel, Huawei Cloud SecMaster, KQL, Wazuh, Splunk/Elastic (TryHackMe labs), alert triage, incident response, NIST SP 800-61" },
+      { "label": "EDR / XDR", "items": "SentinelOne, CrowdStrike Falcon, Trend Micro Vision One, Bitdefender GravityZone, Kaspersky" },
+      { "label": "Network / WAF", "items": "FortiGate, Cisco Firepower (FMC/FTD), WatchGuard, Azure WAF, Huawei Cloud WAF, OWASP CRS" },
+      { "label": "Threat Intel", "items": "VirusTotal, AbuseIPDB, Any.Run, urlscan.io, ThreatFox, MalwareBazaar, Shodan, MITRE ATT&CK" },
+      { "label": "Offensive", "items": "Nmap, Burp Suite, SQLmap, Gobuster, Frida, Ghidra, Kali Linux, OWASP MASTG" },
+      { "label": "Programming", "items": "Python, C, Go, JavaScript, Bash, SQL, Streamlit" },
+      { "label": "Languages", "items": "Indonesian (native), English (professional)" }
+    ],
     "summaryHeading": "Summary",
     "experienceHeading": "Experience",
     "projectsHeading": "Projects",
     "educationHeading": "Education",
     "certsHeading": "Certifications",
+    "leadershipHeading": "Leadership & Activities",
     "skillsHeading": "Skills",
-    "stackLabel": "Stack: ",
     "demoLabel": "Live demo: ",
     "repoLabel": "Source: ",
     "verifyLabel": "verify",
-    "idLabel": "Credential ID ",
     "printHint": "To save as PDF: Ctrl+P → Save as PDF, A4, margins none, background graphics off.",
     "backLink": "← back to RaihanOS"
   },
@@ -208,9 +281,10 @@
       "terminal": { "title": "Terminal — hacker@raihanrahman", "label": "Terminal" },
       "about": { "title": "about.txt", "label": "about.txt" },
       "experience": { "title": "experience.log", "label": "experience.log" },
-      "projects": { "title": "~/projects", "label": "projects/" },
-      "certs": { "title": "~/certs — verified", "label": "certs/" },
-      "writing": { "title": "~/writing — feed", "label": "writing/" },
+      "projects": { "title": "~/projects", "label": "projects" },
+      "certs": { "title": "~/certs — verified", "label": "certs" },
+      "writing": { "title": "~/writing — feed", "label": "writing" },
+      "connections": { "title": "~/connections", "label": "connections" },
       "portscan": { "title": "Port Scanner — target: raihan", "label": "Port Scanner" },
       "contact": { "title": "contact.vcf", "label": "contact.vcf" },
       "cv": { "title": "cv.pdf — Raihan Rahman", "label": "cv.pdf" }
@@ -237,6 +311,7 @@
       "intro": "{n} articles on OSINT, threat intel and security operations",
       "all": "All articles on Medium ↗"
     },
+    "connections": { "at": " at " },
     "contact": {
       "email": "EMAIL",
       "copy": "copy",
@@ -300,6 +375,7 @@
         { "cmd": "certs", "desc": "certifications, with verification links", "run": "certs" },
         { "cmd": "skills", "desc": "tools and frameworks", "run": "skills" },
         { "cmd": "writing", "desc": "articles on Medium", "run": "writing" },
+        { "cmd": "connections", "desc": "people I've worked with", "run": "connections" },
         { "cmd": "contact", "desc": "email and socials", "run": "contact" },
         { "cmd": "cv", "desc": "view or download my CV (PDF)", "run": "cv" },
         { "cmd": "gui", "desc": "minimise the terminal, show the desktop", "run": "gui" },
@@ -328,6 +404,7 @@
 
       "writingTitle": "Articles on Medium",
       "writingAll": "All articles: ",
+      "connectionsTitle": "Connections",
       "contactEmail": "email",
 
       "cvA": "Opening the CV viewer. Download: ",
@@ -382,6 +459,7 @@
       "certs": "Certifications",
       "skills": "Skills",
       "writing": "Writing",
+      "connections": "Connections",
       "contact": "Contact",
       "stack": "Stack: ",
       "pipeline": "Analysis pipeline",

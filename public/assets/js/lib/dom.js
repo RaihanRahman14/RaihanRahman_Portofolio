@@ -24,7 +24,8 @@
       else if (k === "style" || /^on/i.test(k)) throw new Error("h(): '" + k + "' is not allowed (CSP)");
       else el.setAttribute(k, v === true ? "" : v);
     }
-    for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : String(kid));
+    for (const kid of kids.flat(Infinity))
+      if (kid != null && kid !== false) el.append(kid.nodeType ? kid : String(kid));
     return el;
   }
 

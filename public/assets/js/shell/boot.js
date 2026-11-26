@@ -5,6 +5,9 @@
   const { h } = OS.dom;
   const { fmt } = OS.text;
 
+  /** Boot screen timing (ms): per POST line, per blank line, before fading out, the fade itself. */
+  const DELAY = { line: 110, blank: 60, hold: 260, fade: 360 };
+
   /**
    * @param {object} deps
    * @param {HTMLElement} deps.screen  #boot
@@ -23,12 +26,13 @@
       booting = true; bootSkip = reduceMotion; screen.classList.remove("out"); log.replaceChildren();
       for (const line of lines) {
         const t = fmt(line.t, { n: certCount });
-        log.append(h("div", { class: line.tag === "warn" ? "w" : null }, t, line.tag === "ok" ? h("span", { class: "ok" }, "[ OK ]") : null));
-        await sleep(t ? 110 : 60);
+        log.append(h("div", { class: line.tag === "warn" ? "w" : null },
+          t, line.tag === "ok" ? h("span", { class: "ok" }, "[ OK ]") : null));
+        await sleep(t ? DELAY.line : DELAY.blank);
       }
-      await sleep(260);
+      await sleep(DELAY.hold);
       screen.classList.add("out"); booting = false;
-      setTimeout(() => screen.setAttribute("hidden", ""), reduceMotion ? 0 : 360);
+      setTimeout(() => screen.setAttribute("hidden", ""), reduceMotion ? 0 : DELAY.fade);
     }
 
     const skipBoot = () => { if (booting) bootSkip = true; };

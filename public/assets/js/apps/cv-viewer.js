@@ -8,7 +8,11 @@
   const { $, h, icon } = OS.dom;
   const { fmt } = OS.text;
 
+  /** Zoom presets for the − / + buttons, and the overall zoom limits. */
   const STEPS = [0.5, 0.67, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
+  const ZOOM_MIN = 0.25, ZOOM_MAX = 2;
+  /** Width of an A4 sheet in CSS pixels (210mm at 96 dpi), used before the first sheet exists. */
+  const A4_WIDTH_PX = 794;
   // Leaves are kept whole; these containers may continue on the next sheet (as a shallow copy).
   const SPLIT = new Set(["SECTION", "UL", "OL", "DL"]);
 
@@ -30,24 +34,30 @@
     const scroller = h("div", { class: "scroller", tabindex: "0", role: "document", "aria-label": V.label }, pages);
     const count = h("span", { class: "count", "aria-live": "polite" });
     const pct = h("span", { class: "pct" });
-    const tool = (ico, label, fn) => h("button", { type: "button", "aria-label": label, title: label, on: { click: fn } }, icon(ico));
+    const tool = (ico, label, fn) =>
+      h("button", { type: "button", "aria-label": label, title: label, on: { click: fn } }, icon(ico));
     let zoom = 1, fitMode = true, sheets = [];
 
     /** Pour the leaves into A4 sheets, starting a new sheet whenever one overflows. */
     function paginate() {
       const all = leaves(src, [], []);
       const groups = [];   // a heading or skill name never ends a sheet on its own
-      for (let i = 0; i < all.length; i++) groups.push(/^(H2|DT)$/.test(all[i].el.tagName) && all[i + 1] ? [all[i], all[++i]] : [all[i]]);
+      for (let i = 0; i < all.length; i++)
+        groups.push(/^(H2|DT)$/.test(all[i].el.tagName) && all[i + 1] ? [all[i], all[++i]] : [all[i]]);
       let sheet, copies, limit, used;
       const newSheet = () => {
         sheet = h("div", { class: "cv sheet" }); stack.append(sheet); copies = new Map(); used = false;
-        limit = sheet.getBoundingClientRect().top + sheet.clientHeight - parseFloat(getComputedStyle(sheet).paddingBottom);
+        // the lowest y a leaf may reach on this sheet
+        limit = sheet.getBoundingClientRect().top + sheet.clientHeight
+          - parseFloat(getComputedStyle(sheet).paddingBottom);
       };
       const container = (path) => path.reduce((parent, node) => {
         if (!copies.has(node)) { const c = node.cloneNode(false); parent.append(c); copies.set(node, c); }
         return copies.get(node);
       }, sheet);
-      const put = (group) => group.map(({ el, path }) => { const c = el.cloneNode(true); container(path).append(c); return c; });
+      const put = (group) => group.map(({ el, path }) => {
+        const c = el.cloneNode(true); container(path).append(c); return c;
+      });
       stack.replaceChildren(); newSheet();
       for (const group of groups) {
         const placed = put(group);
@@ -65,13 +75,15 @@
     function setZoom(z, fit) {
       fitMode = !!fit;
       const pos = scroller.scrollTop / Math.max(1, scroller.scrollHeight);
-      zoom = Math.round(Math.min(2, Math.max(0.25, z)) * 100) / 100;
+      zoom = Math.round(Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z)) * 100) / 100;
       stack.style.zoom = zoom;
       pct.textContent = Math.round(zoom * 100) + "%";
       scroller.scrollTop = pos * scroller.scrollHeight;
       updateCount();
     }
-    const fitZoom = () => (scroller.clientWidth - 2 * parseFloat(getComputedStyle(pages).paddingLeft)) / (sheets[0] ? sheets[0].offsetWidth : 794);
+    /** Zoom at which one sheet fills the viewer's width. */
+    const fitZoom = () => (scroller.clientWidth - 2 * parseFloat(getComputedStyle(pages).paddingLeft))
+      / (sheets[0] ? sheets[0].offsetWidth : A4_WIDTH_PX);
     function updateCount() {
       const mark = scroller.getBoundingClientRect().top + scroller.clientHeight * 0.4;
       let n = 1; sheets.forEach((s, i) => { if (s.getBoundingClientRect().top <= mark) n = i + 1; });
@@ -84,12 +96,15 @@
       if (!scroller.isConnected || !scroller.clientWidth) { requestAnimationFrame(start); return; }
       stack.style.zoom = 1; paginate();
       setZoom(Math.min(1, fitZoom()), true);
-      new ResizeObserver(() => { if (fitMode && scroller.clientWidth) setZoom(Math.min(1, fitZoom()), true); }).observe(scroller);
+      new ResizeObserver(() => {
+        if (fitMode && scroller.clientWidth) setZoom(Math.min(1, fitZoom()), true);
+      }).observe(scroller);
     };
     requestAnimationFrame(start);
 
     return h("div", { class: "pdfv" }, scroller,
-      h("a", { class: "btn primary dl", href: OS.config.cvUrl, download: OS.config.cvDownloadName }, icon("dl"), V.download),
+      h("a", { class: "btn primary dl", href: OS.config.cvUrl, download: OS.config.cvDownloadName },
+        icon("dl"), V.download),
       h("div", { class: "tools", role: "toolbar", "aria-label": V.toolbar },
         count, h("span", { class: "sep", "aria-hidden": "true" }),
         tool("min", V.zoomOut, () => setZoom([...STEPS].reverse().find((s) => s < zoom - 0.001) ?? STEPS[0])),

@@ -27,6 +27,7 @@ the server and no backend.
 - [Architecture](#architecture)
 - [Editing content](#editing-content)
 - [Front-end changes](#front-end-changes)
+- [Tests](#tests)
 - [Pre-commit hook](#pre-commit-hook)
 - [CV and cv.pdf](#cv-and-cvpdf)
 - [Images and fonts](#images-and-fonts)
@@ -104,7 +105,8 @@ any policy violation shows up in the browser console exactly as it would on Clou
 │   ├── generate.py          CLI: build or --check the generated files
 │   ├── serve.py             local preview server that applies _headers
 │   ├── make_images.py       optional: rebuild images (needs Pillow)
-│   └── sitegen/             the generator package (see Architecture)
+│   ├── sitegen/             the generator package (see Architecture)
+│   └── tests/               unit tests for the generator (standard-library unittest)
 ├── .githooks/pre-commit     refuses commits whose generated files are stale
 ├── reference/               approved prototype and source photo (not deployed)
 └── public/                  THE DEPLOYED SITE (Cloudflare Pages output directory)
@@ -146,6 +148,7 @@ Each module only depends on the modules listed above it:
 | `security.py` | URL allowlist (`https:`, `mailto:`, `/path`) and the privacy guard |
 | `markup.py` | Escaped HTML builder (`el`, `ext`). The only way markup is produced |
 | `content.py` | Loading and validating JSON: types, URLs, privacy, en/id parity |
+| `schema.py` | The required shape of the content. A missing or mistyped field fails with its exact path |
 | `templating.py` | `{{ key }}` / `{{> block }}` template filling and content-hashed asset URLs |
 | `views/` | Pure functions from content to markup: `semantic.py` (the no-JS page), `cv.py`, `head.py` |
 | `build.py` | Puts everything together into `{output path: text}` |
@@ -173,6 +176,11 @@ main.js      composition root: creates every module, wires them together, starts
 for each other directly. Whatever one module needs from another is passed in by `main.js`
 (dependency injection), and that file is the only place that knows the whole graph.
 
+**Single list of apps:** `apps/registry.js` is the only place the apps are listed. Desktop icon
+order, `start <app>`, its aliases (for example `scanner`) and Tab completion are all derived from
+it. Tuning values such as delays, typing speeds and window cascade offsets are named constants at
+the top of the module that uses them.
+
 ### Stylesheets (`public/assets/css/`)
 
 `base.css` (fonts, theme tokens, reset) → `shell.css` → `window.css` → `terminal.css` →
@@ -195,6 +203,7 @@ for each other directly. Whatever one module needs from another is passed in by 
 | --- | --- |
 | Add a certificate | Add an object to `certs` in both files, newest first (list order = display order). Use `verify` for a URL, or leave it `""` and fill `credentialId`. |
 | Add an article | Add `{ "title": …, "url": … }` to `articles`. |
+| Add a connection | Add a person (`name`, `url`, `role`, `org`, `orgUrl`, `note`) to a group's `people` in `connections`, or add a new group `{ "group", "label", "people": [] }`. |
 | Add a project | Copy an entry in `projects`. Use `""` for `demo`/`why` and `[]` for `pipeline` when unused. |
 | Change a label | Interface text lives under `ui` (terminal text under `ui.term`). |
 
@@ -202,6 +211,8 @@ The generator enforces:
 
 - **Escaping:** all text is HTML-escaped. JSON can never contain markup.
 - **URL allowlist:** only `https://…`, `mailto:…` or a site path such as `/cv/`.
+- **Schema:** every required field must exist with the right type. For example, a project without
+  `why` fails with `en.json: projects[1]: missing required key 'why'`.
 - **Privacy guard:** the build fails on anything that looks like a phone number or a 10-digit
   student ID, and it warns about leftover `TODO`s.
 - **Determinism:** no timestamps, LF line endings and a stable key order. Asset URLs carry a
@@ -215,12 +226,30 @@ date, `1` when files are stale (and lists them) and `2` on a content error.
 - **Add a script or stylesheet:** create the file, add it to `OS_SCRIPTS` or `OS_STYLES` in
   `tools/sitegen/config.py` in the right position, then run the generator.
 - **Add a terminal command:** add it to `COMMANDS` in `js/terminal/commands.js`. Put its labels in
-  `ui.term` in both JSON files. Add it to `HIDDEN` if Tab completion should not offer it.
-- **Add a GUI app:** create `js/apps/<name>.js` (`OS.apps.<name> = (ctx) => element`), register it
-  in `js/apps/registry.js`, add its icon to `ORDER` in `js/shell/desktop.js` and its labels to
-  `ui.apps`.
+  `ui.term` in both JSON files. Add it to `HIDDEN` if Tab completion should not offer it, or to
+  `ALIASES` if it is just another name for an existing command.
+- **Add a GUI app:** create `js/apps/<name>.js` (`OS.apps.<name> = (ctx) => element`) and list it
+  in `OS_SCRIPTS`. Add one line to `APPS` in `js/apps/registry.js` and put its labels in `ui.apps`.
+  The desktop icon, `start <name>` and Tab completion follow automatically. Add a `FILES` entry in
+  `commands.js` only if it should also appear in `ls`.
 - **Rules:** build the DOM with `h()` and `textContent`. Never use `innerHTML`, `eval`, string
   timers or `style` attributes. Setting single CSSOM properties (`el.style.left = …`) is fine.
+
+## Tests
+
+The generator has unit tests that use only the standard library (`unittest`), so there is nothing
+to install:
+
+```sh
+python -m unittest discover -s tools/tests -t tools
+```
+
+They cover the URL allowlist and privacy guard, HTML escaping, content validation, en/id parity,
+the schema, and the whole build. The build tests check that output is deterministic, that every
+generated file carries its marker, that there is no inline script, style or handler, that asset
+order is correct and that the committed files are up to date. One test is marked
+`expectedFailure` on purpose. It documents a known gap in the phone-number pattern, which misses
+a space after `+62`.
 
 ## Pre-commit hook
 
@@ -233,8 +262,11 @@ when:
 
 ## CV and cv.pdf
 
-`/cv/` is generated from `content/en.json` (the `cv` section plus the shared experience, projects,
-certs and skills). To refresh `public/cv.pdf`:
+`/cv/` is generated from the `cv` section of `content/en.json`, which holds the resume's own
+summary, experience, projects, education, certifications, leadership and skills (so the CV can be
+worded differently from the site). Only the name, email, profile links (`cv.profiles` picks which)
+and project URLs are taken from the rest of the file. The CV is English-only; `id.json` does not
+need a matching `cv` section shape. To refresh `public/cv.pdf`:
 
 1. Run `python tools/generate.py`, start the preview and open http://localhost:8000/cv/ in Chrome.
 2. Press **Ctrl+P → Save as PDF**. Use paper **A4**, margins **None** and **Background graphics** off.

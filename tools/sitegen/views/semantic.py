@@ -24,6 +24,19 @@ def cert_items(certs: list, t: dict) -> Markup:
     return el("ul", None, items)
 
 
+def rich(para: str | list) -> list[object]:
+    """Children for a paragraph that may contain links.
+
+    Args:
+        para: A plain string, or a list of strings and {"text", "url"} link parts.
+
+    Returns:
+        Text and <a> elements, in order.
+    """
+    parts = [para] if isinstance(para, str) else para
+    return [p if isinstance(p, str) else ext(p["text"], p["url"]) for p in parts]
+
+
 def _projects(c: dict, t: dict) -> list[Markup]:
     projects = []
     for pr in c["projects"]:
@@ -73,7 +86,7 @@ def text_block(c: dict) -> Markup:
                 el("a", {"href": "/cv/"}, t["cvLink"]),
                 el("a", {"href": "/cv.pdf"}, t["cvPdf"]),
             ]))),
-        section("about", [el("p", None, para) for para in c["about"]]),
+        section("about", [el("p", None, rich(para)) for para in c["about"]]),
         section("experience", [el("article", None,
             el("h3", None, e["role"], " — ", e["org"]),
             el("p", {"class": "meta"}, e["when"], " · ", e["where"]),
@@ -89,6 +102,13 @@ def text_block(c: dict) -> Markup:
         section("writing",
             el("ol", None, [el("li", None, ext(a["title"], a["url"])) for a in c["articles"]]),
             el("p", None, ext(t["allArticles"], profile(c, "medium")["url"]))),
+        section("connections", [el("section", None,
+            el("h3", None, g["label"]),
+            el("ul", None, [el("li", None,
+                el("b", None, ext(pe["name"], pe["url"])), el("br", None),
+                pe["role"], c["ui"]["connections"]["at"], ext(pe["org"], pe["orgUrl"]),
+                el("br", None), pe["note"]) for pe in g["people"]]))
+            for g in c["connections"]]),
         section("contact", el("dl", None,
             el("dt", None, t["email"]),
             el("dd", None, el("a", {"href": "mailto:" + email}, email)),

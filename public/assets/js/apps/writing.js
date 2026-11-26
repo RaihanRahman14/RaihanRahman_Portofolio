@@ -10,7 +10,9 @@
     return h("div", { class: "app pad feed" },
       h("p", { class: "meta" }, fmt(U.writing.intro, { n: C.articles.length })),
       C.articles.map((x, i) => h("a", { class: "item", href: x.url, target: "_blank", rel: "noopener noreferrer" },
-        h("span", { class: "n" }, String(i + 1).padStart(2, "0")), h("span", { class: "t" }, x.title), h("span", { class: "dim go" }, "↗"))),
+        h("span", { class: "n" }, String(i + 1).padStart(2, "0")),
+        h("span", { class: "t" }, x.title),
+        h("span", { class: "dim go" }, "↗"))),
       h("p", { class: "mt-16" }, ext(U.writing.all, profile("medium").url)));
   };
 })();

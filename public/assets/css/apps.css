@@ -64,6 +64,16 @@ body[data-term="paper"] .pdfv { background: #C9D0DA; }
 .feed .n { color: var(--dim); font-variant-numeric: tabular-nums; }
 .feed .go { margin-left: auto; }
 
+.conn .conn-group + .conn-group { margin-top: 22px; }
+.conn .conn-h { font-size: 22px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.conn .person { padding: 12px 0; border-bottom: 1px dashed var(--border); }
+.conn .person h3 { font-size: 16px; margin-bottom: 4px; }
+.conn .person h3 a { color: var(--path); text-decoration: none; }
+.conn .person h3 a:hover { text-decoration: underline; }
+.conn .person .meta { margin-bottom: 6px; }
+.conn .person .meta a { color: var(--path); }
+.conn .person .note { margin: 0; }
+
 .vcard { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
 .vcard img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
 .kv { display: grid; grid-template-columns: 100px 1fr; gap: 8px 14px; margin-top: 18px; }

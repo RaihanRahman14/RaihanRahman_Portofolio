@@ -9,12 +9,14 @@ from .errors import BuildError
 from .security import check_private, check_url
 
 # Fields that hold URLs. Empty string means "none" for the optional ones.
-URL_KEYS = {"url", "verify", "demo", "repo", "path"}
+URL_KEYS = {"url", "verify", "demo", "repo", "path", "orgUrl"}
 OPTIONAL_URL_KEYS = {"verify", "demo"}
 # Fields that must be identical in every language (links, ids, credential numbers).
 SHARED_KEYS = (URL_KEYS - {"path"}) | {"id", "alias", "credentialId", "email", "port", "group"}
 # Sections that hold only interface labels; their keys (e.g. "demo") are text, not data fields.
 LABEL_SECTIONS = ("ui", "cv")
+# Top-level sections read from config.CV_LANG only, so the languages need not match there.
+SINGLE_LANG_SECTIONS = ("cv",)
 
 
 def load(lang: str) -> dict:
@@ -38,6 +40,8 @@ def load(lang: str) -> dict:
     except json.JSONDecodeError as e:
         raise BuildError(
             f"{rel}: invalid JSON at line {e.lineno}, column {e.colno}: {e.msg}") from None
+    if not isinstance(data, dict):
+        raise BuildError(f"{rel}: the top level must be an object")
     if data.get("lang") != lang:
         raise BuildError(f"{path.name}: \"lang\" must be {lang!r}")
     return data
@@ -112,6 +116,8 @@ def same_shape(a: object, b: object, where: str = "") -> None:
             diff = sorted(set(a) ^ set(b))
             raise BuildError(f"en/id mismatch at {where or 'root'}: keys differ: {', '.join(diff)}")
         for k in a:
+            if not where and k in SINGLE_LANG_SECTIONS:
+                continue
             sub = f"{where}.{k}" if where else k
             if k in SHARED_KEYS and not _is_label(sub) and a[k] != b[k]:
                 raise BuildError(f"en/id mismatch at {sub}: must be identical in both languages")

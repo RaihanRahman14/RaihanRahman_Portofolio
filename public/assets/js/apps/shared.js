@@ -8,5 +8,7 @@
   OS.apps = OS.apps || {};
 
   /** Profile photo (responsive webp). */
-  OS.apps.photo = (size, alt) => h("img", { src: OS.config.photo, srcset: OS.config.photoSet, sizes: size + "px", alt, width: size, height: size, decoding: "async" });
+  OS.apps.photo = (size, alt) => h("img", {
+    src: OS.config.photo, srcset: OS.config.photoSet, sizes: size + "px",
+    alt, width: size, height: size, decoding: "async" });
 })();

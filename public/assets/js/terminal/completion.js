@@ -18,7 +18,11 @@
       const prefix = parts[parts.length - 1].toLowerCase();
       let pool, head = "";
       if (parts.length <= 1) pool = Object.keys(COMMANDS).filter((n) => !HIDDEN.has(n));
-      else { const cmd = parts[0].toLowerCase(); pool = own(ARGS, cmd) ? ARGS[cmd] : []; head = parts.slice(0, -1).join(" ") + " "; }
+      else {   // completing an argument: candidates come from that command
+        const cmd = parts[0].toLowerCase();
+        pool = own(ARGS, cmd) ? ARGS[cmd] : [];
+        head = parts.slice(0, -1).join(" ") + " ";
+      }
       const hits = pool.filter((x) => x.startsWith(prefix));
       if (hits.length === 1) input.value = head + hits[0] + (parts.length <= 1 && own(ARGS, hits[0]) ? " " : "");
       else if (hits.length > 1) {

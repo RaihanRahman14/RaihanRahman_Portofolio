@@ -56,6 +56,7 @@ OS_SCRIPTS = (
     "js/apps/projects.js",
     "js/apps/certs.js",
     "js/apps/writing.js",
+    "js/apps/connections.js",
     "js/apps/contact.js",
     "js/apps/cv-viewer.js",
     "js/apps/portscan.js",

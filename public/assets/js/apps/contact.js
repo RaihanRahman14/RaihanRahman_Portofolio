@@ -4,6 +4,9 @@
   const OS = window.RaihanOS;
   const { h, ext } = OS.dom;
 
+  /** How long the "copied" / "selected" confirmation stays on the button (ms). */
+  const CONFIRM_MS = 2200;
+
   OS.apps.contact = ({ content }) => {
     const { C, U, P } = content;
     const mail = C.links.email;
@@ -17,7 +20,7 @@
         const s = getSelection(); s.removeAllRanges(); s.addRange(r);
         copy.textContent = U.contact.selected;
       }
-      setTimeout(() => { copy.textContent = U.contact.copy; }, 2200);
+      setTimeout(() => { copy.textContent = U.contact.copy; }, CONFIRM_MS);
     });
     return h("div", { class: "app pad" },
       h("div", { class: "vcard" }, OS.apps.photo(84, ""),
