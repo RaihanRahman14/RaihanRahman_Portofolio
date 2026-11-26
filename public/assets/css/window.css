@@ -1,0 +1,18 @@
+/* Windows: floating, focused, minimised and maximised states; title bar buttons. */
+
+.win { position: absolute; display: flex; flex-direction: column; background: var(--win); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.25); min-width: 280px; max-width: calc(100% - 16px); max-height: calc(100% - 16px); }
+body[data-term="paper"] .win { box-shadow: 0 18px 40px rgba(20,30,50,.18), 0 2px 6px rgba(20,30,50,.08); }
+.win.min { display: none; }
+.win.max { inset: 0 !important; width: auto !important; height: auto !important; max-width: none; max-height: none; border-radius: 0; border-width: 0; }
+.wbar { flex: none; display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 6px 0 12px; background: var(--panel); border-bottom: 1px solid var(--border); cursor: grab; user-select: none; touch-action: none; }
+.win.max .wbar, .win.dragging .wbar { cursor: default; }
+.win:not(.focused) .wbar { color: var(--dim); }
+.wbar .wt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.wbtns { display: flex; gap: 2px; }
+.wbtns button { width: 34px; height: 30px; display: grid; place-items: center; background: none; border: 0; border-radius: 6px; cursor: pointer; color: var(--dim); }
+.wbtns button:hover { background: var(--border); color: var(--fg); }
+.wbtns button.close:hover { background: var(--err); color: var(--win); }
+.wbtns .back { display: none; }
+.wbody { flex: 1; min-height: 0; overflow: auto; }
+.pad { padding: 20px 22px 28px; }

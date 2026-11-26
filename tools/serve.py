@@ -16,12 +16,23 @@ import sys
 from functools import partial
 from pathlib import Path
 
-PUBLIC = Path(__file__).resolve().parent.parent / "public"
+from sitegen.config import PUBLIC
+
 LOCAL_ONLY_DROP = {"strict-transport-security"}
 
+Rule = tuple[str, list[tuple[str, str]]]
 
-def parse_headers(path: Path) -> list[tuple[str, list[tuple[str, str]]]]:
-    rules: list[tuple[str, list[tuple[str, str]]]] = []
+
+def parse_headers(path: Path) -> list[Rule]:
+    """Parse a Cloudflare Pages _headers file.
+
+    Args:
+        path: The _headers file.
+
+    Returns:
+        [(url pattern, [(header name, value), …]), …] in file order.
+    """
+    rules: list[Rule] = []
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             continue
@@ -33,10 +44,26 @@ def parse_headers(path: Path) -> list[tuple[str, list[tuple[str, str]]]]:
     return rules
 
 
+def local_csp(value: str) -> str:
+    """Drop upgrade-insecure-requests, which would break plain-HTTP localhost.
+
+    Args:
+        value: The Content-Security-Policy value.
+
+    Returns:
+        The policy without that directive.
+    """
+    return (value.replace("upgrade-insecure-requests;", "")
+                 .replace("; upgrade-insecure-requests", ""))
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
+    """Static file handler that adds the _headers rules and serves 404.html."""
+
     rules = parse_headers(PUBLIC / "_headers")
 
     def end_headers(self) -> None:
+        """Send the matching _headers rules before ending the header block."""
         url = self.path.split("?", 1)[0]
         for pattern, headers in self.rules:
             if fnmatch.fnmatch(url, pattern.replace(":splat", "*")):
@@ -46,11 +73,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     if name.lower() == "cache-control" and getattr(self, "_is_error", False):
                         continue    # never let the browser cache a 404 for a file added later
                     if name.lower() == "content-security-policy":
-                        value = value.replace("upgrade-insecure-requests;", "").replace("; upgrade-insecure-requests", "")
+                        value = local_csp(value)
                     self.send_header(name, value)
         super().end_headers()
 
-    def send_error(self, code: int, message: str | None = None, explain: str | None = None) -> None:
+    def send_error(self, code: int, message: str | None = None,
+                   explain: str | None = None) -> None:
+        """Serve public/404.html for missing paths, like Cloudflare Pages does."""
         self._is_error = True
         page = PUBLIC / "404.html"
         if code == 404 and page.exists():
@@ -65,8 +94,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 def main() -> None:
+    """Serve public/ on 127.0.0.1 until Ctrl+C."""
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", port), partial(Handler, directory=str(PUBLIC)))
+    handler = partial(Handler, directory=str(PUBLIC))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     print(f"Serving public/ with _headers on http://localhost:{port}/  (Ctrl+C to stop)")
     try:
         server.serve_forever()

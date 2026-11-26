@@ -1,0 +1,80 @@
+/* GUI apps: shared app typography/buttons, then one block per app. */
+
+.app h2 { margin: 0 0 4px; font-size: 18px; color: var(--fg); text-wrap: balance; }
+.app h3 { margin: 0; font-size: 15px; }
+.app p { margin: 0 0 12px; max-width: 68ch; }
+.app .meta { color: var(--dim); font-size: 12.5px; }
+.app .mt-10 { margin-top: 10px; } .app .mt-12 { margin-top: 12px; } .app .mt-14 { margin-top: 14px; } .app .mt-16 { margin-top: 16px; }
+.app .mt-18 { margin-top: 18px; } .app .mt-20 { margin-top: 20px; } .app .mb-14 { margin-bottom: 14px; }
+.lbl-sm { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--fg); text-decoration: none; cursor: pointer; font-size: 13px; }
+.btn:hover { border-color: var(--path); color: var(--path); }
+.btn.primary { background: var(--user); border-color: var(--user); color: var(--win); font-weight: 700; }
+.btn.primary:hover { color: var(--win); filter: brightness(1.08); }
+.btn.sm { min-height: 30px; padding: 0 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.row.actions { margin: 12px 0 18px; }
+.row.stack { margin: 4px 0 16px; }
+.row.spread { justify-content: space-between; align-items: center; }
+.chip { font-size: 12px; padding: 3px 9px; border: 1px solid var(--border); border-radius: 6px; color: var(--fg); background: var(--panel); }
+
+.about { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
+.about img { width: 132px; height: 132px; border-radius: 12px; border: 1px solid var(--border); object-fit: cover; flex: none; }
+.about .txt { flex: 1 1 320px; min-width: 0; }
+
+.explorer { display: flex; height: 100%; }
+.explorer nav { flex: 0 0 200px; border-right: 1px solid var(--border); padding: 10px; display: flex; flex-direction: column; gap: 4px; background: var(--panel); }
+.explorer nav button { display: flex; align-items: center; gap: 10px; text-align: left; background: none; border: 1px solid transparent; border-radius: 8px; padding: 9px 10px; cursor: pointer; }
+.explorer nav button[aria-current="true"] { background: var(--win); border-color: var(--border); color: var(--path); }
+.explorer nav .more { margin-top: auto; }
+.explorer .pane { flex: 1; min-width: 0; overflow: auto; }
+.pipeline { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); font-size: 12.5px; line-height: 1.85; }
+.pipeline span { color: var(--user); }
+
+.certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.cert { position: relative; border: 1px solid var(--border); border-radius: 10px; padding: 14px 14px 12px; background: var(--panel); display: flex; flex-direction: column; gap: 10px; }
+.cert .stamp { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 3px 8px; border: 1.5px solid var(--accent); color: var(--accent); border-radius: 4px; transform: rotate(-3deg); text-decoration: none; }
+.cert .stamp.idonly { border-color: var(--dim); color: var(--dim); transform: none; font-weight: 400; letter-spacing: 0; }
+
+/* cv.pdf viewer: A4 sheets (styled by cv.css) on a scrolling desk, floating download + zoom bar */
+.pdfv { position: relative; height: 100%; background: color-mix(in srgb, var(--bg) 82%, #000); }
+body[data-term="paper"] .pdfv { background: #C9D0DA; }
+.pdfv .scroller { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; }
+.pdfv .scroller:focus-visible { outline-offset: -3px; }
+.pdfv .pages { width: max-content; min-width: 100%; box-sizing: border-box; padding: 64px 16px 84px; }
+.pdfv .stack { width: max-content; margin: 0 auto; }
+.pdfv .sheet { width: 210mm; height: 297mm; padding: 12mm 15mm; overflow: hidden; margin: 0 0 16px; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+.pdfv .sheet > :first-child, .pdfv .sheet > section > :first-child { margin-top: 0; }
+.pdfv .dl { position: absolute; top: 12px; right: 22px; z-index: 2; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.pdfv .tools { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2; display: flex; align-items: center; gap: 2px; padding: 4px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--panel); box-shadow: 0 6px 18px rgba(0,0,0,.35); white-space: nowrap; }
+.pdfv .tools button { width: 36px; height: 34px; display: grid; place-items: center; background: none; border: 0; border-radius: 6px; cursor: pointer; color: var(--fg); }
+.pdfv .tools button:hover { background: var(--border); }
+.pdfv .tools .count, .pdfv .tools .pct { font-size: 12px; color: var(--dim); padding: 0 8px; min-width: 6ch; text-align: center; font-variant-numeric: tabular-nums; }
+.pdfv .tools .sep { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--border); }
+
+.log { font-size: 13px; }
+.log .entry { display: grid; grid-template-columns: 150px 1fr; gap: 4px 16px; padding: 14px 0; border-bottom: 1px dashed var(--border); }
+.log .ts { color: var(--dim); }
+.log ul { margin: 6px 0 0; padding-left: 18px; }
+.log .lvl { font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--path); color: var(--path); margin-right: 8px; }
+
+.feed a.item { display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--fg); }
+.feed a.item:hover .t { color: var(--path); }
+.feed .n { color: var(--dim); font-variant-numeric: tabular-nums; }
+.feed .go { margin-left: auto; }
+
+.vcard { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+.vcard img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+.kv { display: grid; grid-template-columns: 100px 1fr; gap: 8px 14px; margin-top: 18px; }
+.kv dt { color: var(--dim); } .kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+.scan .bar { height: 6px; border-radius: 3px; background: var(--panel); border: 1px solid var(--border); overflow: hidden; margin: 12px 0 16px; }
+.scan .bar i { display: block; height: 100%; width: 0; background: var(--user); transition: width .12s linear; }
+.scan table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.scan th { text-align: left; color: var(--dim); font-weight: 400; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--border); }
+.scan td { padding: 7px 10px 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); white-space: nowrap; }
+.scan td.open { color: var(--accent); }
+.scan .tbl { overflow-x: auto; }
+.skills { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+.skills .grp { margin-bottom: 6px; }

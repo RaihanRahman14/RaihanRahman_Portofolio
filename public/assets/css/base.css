@@ -1,0 +1,30 @@
+/* Base: self-hosted fonts, theme tokens (body[data-term] switches the set), reset and
+   shared utilities. Every other stylesheet uses only these custom properties. */
+
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/jetbrains-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/jetbrains-mono-600.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/jetbrains-mono-700.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --font: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --bg: #0B1020; --win: #0E1428; --panel: #131B36; --border: #24305A;
+  --fg: #D6DCE8; --dim: #8A96B0; --user: #F2B866; --path: #7CC7F2;
+  --accent: #8FD6A6; --err: #F28B82; --sel: rgba(124,199,242,.25);
+  --bar-h: 36px; --task-h: 48px;
+}
+body[data-term="matrix"]   { --bg:#030803; --win:#060E06; --panel:#0B170C; --border:#1B3A1F; --fg:#B8F5C2; --dim:#6FAA79; --user:#6EF28A; --path:#A8F0B5; --accent:#6EF28A; --err:#FF7B7B; --sel:rgba(110,242,138,.22) }
+body[data-term="amber"]    { --bg:#100A02; --win:#160F04; --panel:#1E1507; --border:#43310F; --fg:#FFCF8A; --dim:#B9935A; --user:#FFB43D; --path:#FFDDA8; --accent:#FFC266; --err:#FF8A65; --sel:rgba(255,180,61,.22) }
+body[data-term="sentinel"] { --bg:#081325; --win:#0C1A31; --panel:#11223F; --border:#22406B; --fg:#DCE8F7; --dim:#8DA2C0; --user:#4FB3FF; --path:#9CD3FF; --accent:#59D1C3; --err:#FF8F8F; --sel:rgba(79,179,255,.25) }
+body[data-term="paper"]    { color-scheme: light; --bg:#DDE3EB; --win:#F7F9FB; --panel:#EAEEF3; --border:#BCC6D3; --fg:#1A2230; --dim:#556072; --user:#8A4F00; --path:#0B5FA5; --accent:#1C7344; --err:#B42318; --sel:rgba(11,95,165,.18) }
+
+html, body { height: 100%; overflow: hidden; margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; line-height: 1.55; }
+::selection { background: var(--sel); }
+button { font: inherit; color: inherit; }
+a { color: var(--path); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--path) 45%, transparent); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--path); outline-offset: 2px; border-radius: 4px; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sprite { position: absolute; }
+.sr, .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

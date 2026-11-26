@@ -1,0 +1,8 @@
+/* RaihanOS menu (top bar) and desktop context menu. */
+
+.menu { position: fixed; z-index: 9000; min-width: 220px; background: var(--win); border: 1px solid var(--border); border-radius: 10px; padding: 6px; box-shadow: 0 14px 40px rgba(0,0,0,.4); }
+.menu button, .menu .sub { display: flex; width: 100%; align-items: center; gap: 10px; text-align: left; background: none; border: 0; border-radius: 6px; padding: 8px 10px; cursor: pointer; font-size: 13px; }
+.menu button:hover, .menu button:focus-visible { background: var(--panel); color: var(--path); outline: none; }
+.menu hr { border: 0; border-top: 1px solid var(--border); margin: 5px 4px; }
+.menu .sub { color: var(--dim); cursor: default; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 2px; }
+.menu .on::after { content: "●"; margin-left: auto; color: var(--accent); font-size: 10px; }

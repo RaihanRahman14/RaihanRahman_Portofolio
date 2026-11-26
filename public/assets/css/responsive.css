@@ -1,0 +1,25 @@
+/* Tablet & phone overrides and reduced motion. Loaded after every component stylesheet
+   so these rules win the cascade. */
+
+@media (max-width: 640px) {
+  :root { --task-h: 52px; }
+  .icons { inset: 18px max(16px, env(safe-area-inset-right, 0px)) auto max(16px, env(safe-area-inset-left, 0px)); grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 6px; }
+  .icon { width: auto; }
+  .icon .glyph { width: 54px; height: 54px; border-radius: 16px; }
+  .win { inset: 0 !important; width: auto !important; height: auto !important; max-width: none; max-height: none; border-radius: 0; border-width: 0; box-shadow: none; }
+  .wbar { cursor: default; height: 44px; }
+  .wbtns .min, .wbtns .max, .wbtns .close { display: none; }
+  .wbtns .back { display: grid; width: auto; padding: 0 12px; gap: 6px; grid-auto-flow: column; color: var(--path); }
+  .wbar { flex-direction: row-reverse; padding: 0 12px 0 4px; }
+  .wbar .wi { display: none; }
+  .explorer { flex-direction: column; }
+  .explorer nav { flex: none; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  .explorer nav .more { margin-top: 0; margin-left: auto; }
+  .log .entry { grid-template-columns: 1fr; }
+  .pdfv .pages { padding: 60px 8px 76px; }
+  .pdfv .dl { right: 12px; }
+  #cmd { font-size: 16px; }
+  .chips .lead, .taskbar .hint { display: none; }
+  .topbar .stat.on { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { #boot, .scan .bar i { transition: none; } }

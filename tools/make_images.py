@@ -15,8 +15,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parent.parent
-IMG = ROOT / "public" / "assets" / "img"
+from sitegen.config import ASSETS, ROOT
+
+IMG = ASSETS / "img"
 PHOTO = ROOT / "reference" / "raihan-profile.jpg"
 
 BG, PANEL, BORDER = "#0B1020", "#131B36", "#24305A"
@@ -40,23 +41,47 @@ BANNER = [
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    """A monospace font with box-drawing glyphs, from the local system."""
-    names = (["JetBrainsMono-Bold.ttf", "JetBrainsMonoNerdFontMono-Bold.ttf", "consolab.ttf"] if bold
-             else ["JetBrainsMono-Regular.ttf", "JetBrainsMonoNerdFontMono-Regular.ttf", "consola.ttf"])
+    """A monospace font with box-drawing glyphs, from the local system.
+
+    Args:
+        size: Font size in pixels.
+        bold: Use the bold face.
+
+    Returns:
+        The loaded font.
+
+    Raises:
+        SystemExit: If no suitable font is installed.
+    """
+    names = (["JetBrainsMono-Bold.ttf", "JetBrainsMonoNerdFontMono-Bold.ttf", "consolab.ttf"]
+             if bold else
+             ["JetBrainsMono-Regular.ttf", "JetBrainsMonoNerdFontMono-Regular.ttf", "consola.ttf"])
+    folders = (Path("C:/Windows/Fonts"), Path.home() / "AppData/Local/Microsoft/Windows/Fonts",
+               Path("/usr/share/fonts/truetype/jetbrains-mono"), Path.home() / "Library/Fonts")
     for name in names:
-        for folder in (Path("C:/Windows/Fonts"), Path.home() / "AppData/Local/Microsoft/Windows/Fonts",
-                       Path("/usr/share/fonts/truetype/jetbrains-mono"), Path.home() / "Library/Fonts"):
+        for folder in folders:
             if (folder / name).exists():
                 return ImageFont.truetype(str(folder / name), size)
     raise SystemExit("No monospace font found; install JetBrains Mono.")
 
 
 def photos(src: Image.Image) -> None:
+    """Write raihan-320.webp and raihan-640.webp.
+
+    Args:
+        src: The square source photo.
+    """
     for size in (320, 640):
-        src.resize((size, size), Image.LANCZOS).save(IMG / f"raihan-{size}.webp", "WEBP", quality=82, method=6)
+        src.resize((size, size), Image.LANCZOS).save(
+            IMG / f"raihan-{size}.webp", "WEBP", quality=82, method=6)
 
 
 def og_image(src: Image.Image) -> None:
+    """Write og-image.png (1200x630 link preview: terminal card, banner and photo).
+
+    Args:
+        src: The square source photo.
+    """
     W, H = 1200, 630
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im, "RGBA")
@@ -68,7 +93,8 @@ def og_image(src: Image.Image) -> None:
         for x2, y2, _ in nodes[i + 1:]:
             dist = ((x1 - x2) ** 2 + (y1 - y2) ** 2) ** .5
             if dist < 170:
-                d.line((x1, y1, x2, y2), fill=(36, 48, 90, int(255 * (1 - dist / 170) * .8)), width=1)
+                alpha = int(255 * (1 - dist / 170) * .8)
+                d.line((x1, y1, x2, y2), fill=(36, 48, 90, alpha), width=1)
     for x, y, hot in nodes:
         r = 3 if hot else 2
         d.ellipse((x - r, y - r, x + r, y + r), fill=USER if hot else (124, 199, 242, 140))
@@ -114,18 +140,21 @@ def og_image(src: Image.Image) -> None:
 
 
 def touch_icon() -> None:
+    """Write apple-touch-icon.png (180x180, the RaihanOS logo)."""
     S = 180
     im = Image.new("RGB", (S, S), BG)
     d = ImageDraw.Draw(im)
     k = S / 32
     hexagon = [(16, 4.5), (26, 10.1), (26, 21.9), (16, 27.5), (6, 21.9), (6, 10.1), (16, 4.5)]
     d.line([(x * k, y * k) for x, y in hexagon], fill=USER, width=int(2 * k), joint="curve")
-    d.line([(12 * k, 13 * k), (14.7 * k, 15.7 * k), (12 * k, 18.4 * k)], fill=USER, width=int(2 * k), joint="curve")
+    chevron = [(12, 13), (14.7, 15.7), (12, 18.4)]
+    d.line([(x * k, y * k) for x, y in chevron], fill=USER, width=int(2 * k), joint="curve")
     d.line([(17.3 * k, 18.6 * k), (20.7 * k, 18.6 * k)], fill=USER, width=int(2 * k))
     im.save(IMG / "apple-touch-icon.png", optimize=True)
 
 
 def main() -> None:
+    """Rebuild every raster image from the reference photo."""
     IMG.mkdir(parents=True, exist_ok=True)
     src = Image.open(PHOTO).convert("RGB")
     photos(src)

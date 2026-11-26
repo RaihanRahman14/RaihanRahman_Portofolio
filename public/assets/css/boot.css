@@ -1,0 +1,7 @@
+/* Boot screen (POST lines before the desktop appears). */
+
+#boot { position: fixed; inset: 0; z-index: 10000; background: #05070D; color: #B9C2D3; padding: max(20px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) 20px max(20px, env(safe-area-inset-left, 0px)); font-size: 13px; overflow: hidden; transition: opacity .35s; }
+#boot[hidden] { display: none; }
+#boot.out { opacity: 0; pointer-events: none; }
+#boot .ok { color: #8FD6A6; } #boot .w { color: #F2B866; }
+#boot .skip { position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); color: #8A93AA; font-size: 12px; }

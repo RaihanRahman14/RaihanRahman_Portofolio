@@ -1,0 +1,6 @@
+/* 404 page: the terminal look as a normal scrolling page (used by 404.html only). */
+
+body.e404 { overflow: auto; }
+.e404 .screen { max-width: 760px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top, 0px)) 16px 32px; }
+.e404 .banner { font-size: clamp(5px, 1.6vw, 12px); margin: 0 0 16px; }
+.e404 p { margin: 0; }
